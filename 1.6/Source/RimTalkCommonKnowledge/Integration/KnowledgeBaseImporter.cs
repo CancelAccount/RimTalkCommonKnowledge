@@ -47,8 +47,12 @@ namespace RimTalkCommonKnowledge
         /// <summary>
         /// 执行一次预设库导入。
         /// </summary>
+        /// <param name="retiredKeys">
+        /// 用户库淘汰的「标签 + 内容」键（D73）：命中即跳过，避免内置库把玩家已删除 / 改写的旧条目补回。
+        /// 为 <c>null</c> 时不启用该排除。
+        /// </param>
         /// <returns>本次实际新增的条数（供调用方汇总）。</returns>
-        public static int Run()
+        public static int Run(HashSet<string> retiredKeys = null)
         {
             if (!FactionInfoSettings.EnableKnowledgeBaseImport && !FactionInfoSettings.EnableBuiltinKnowledgeImport)
             {
@@ -66,7 +70,7 @@ namespace RimTalkCommonKnowledge
 
             try
             {
-                return ImportCore();
+                return ImportCore(retiredKeys);
             }
             catch (Exception exception)
             {
@@ -78,7 +82,8 @@ namespace RimTalkCommonKnowledge
         }
 
         /// <summary>导入主流程：定位数据 → 枚举块 → 逐文件判定 → 一次性差集导入。</summary>
-        private static int ImportCore()
+        /// <param name="retiredKeys">用户库淘汰键；命中即跳过。</param>
+        private static int ImportCore(HashSet<string> retiredKeys)
         {
             string baseDir = ResolveKnowledgeBaseDir();
             if (baseDir == null)
@@ -130,7 +135,7 @@ namespace RimTalkCommonKnowledge
                         continue;
                     }
 
-                    if (AppendFileLines(path, existingKeys, pendingLines, ref skippedExisting))
+                    if (AppendFileLines(path, retiredKeys, existingKeys, pendingLines, ref skippedExisting))
                     {
                         importedFiles++;
                         anyModImported = true;
@@ -151,7 +156,7 @@ namespace RimTalkCommonKnowledge
                         continue;
                     }
 
-                    if (AppendFileLines(path, existingKeys, pendingLines, ref skippedExisting))
+                    if (AppendFileLines(path, retiredKeys, existingKeys, pendingLines, ref skippedExisting))
                     {
                         importedFiles++;
                     }
@@ -172,7 +177,7 @@ namespace RimTalkCommonKnowledge
 
                     if (importCommon)
                     {
-                        if (AppendFileLines(block.CommonPath, existingKeys, pendingLines, ref skippedExisting))
+                        if (AppendFileLines(block.CommonPath, retiredKeys, existingKeys, pendingLines, ref skippedExisting))
                         {
                             importedFiles++;
                         }
@@ -593,6 +598,7 @@ namespace RimTalkCommonKnowledge
         /// <summary>读单个文件并追加其缺失条目到待导入集合；失败时输出告警并返回 <c>false</c>。</summary>
         private static bool AppendFileLines(
             string filePath,
+            HashSet<string> retiredKeys,
             HashSet<string> existingKeys,
             List<string> pendingLines,
             ref int skippedExisting)
@@ -618,8 +624,17 @@ namespace RimTalkCommonKnowledge
                     continue;
                 }
 
+                string key = RimTalkMemoryBridge.MakeTagContentKey(tag, content);
+
+                // 用户库淘汰过的键不再由内置库补回（D73）。
+                if (retiredKeys != null && retiredKeys.Contains(key))
+                {
+                    skippedExisting++;
+                    continue;
+                }
+
                 // Add 返回 false 即「库内已有同标签 + 同内容」→ 跳过（同时天然覆盖文件间重复）。
-                if (!existingKeys.Add(RimTalkMemoryBridge.MakeTagContentKey(tag, content)))
+                if (!existingKeys.Add(key))
                 {
                     skippedExisting++;
                     continue;

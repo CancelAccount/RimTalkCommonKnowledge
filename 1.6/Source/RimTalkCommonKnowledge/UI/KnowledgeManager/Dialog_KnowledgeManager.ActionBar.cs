@@ -370,6 +370,7 @@ namespace RimTalkCommonKnowledge
         private void BatchSetEnabled(bool enabled)
         {
             int changed = 0;
+            bool userLibraryChanged = false;
             foreach (string id in selectedIds)
             {
                 if (!byId.TryGetValue(id, out KnowledgeEntrySnapshot entry)
@@ -380,9 +381,24 @@ namespace RimTalkCommonKnowledge
                 }
                 if (RimTalkMemoryBridge.SetEnabled(id, enabled))
                 {
+                    // D72：用户库条目的启停写穿到用户文件（共享包条目会被提升进用户文件）。
+                    // 批量场景只改内存，循环结束后统一写盘，避免逐条重写整个文件。
+                    if (UserKnowledgeStore.ContainsKey(entry.Tag, entry.Content))
+                    {
+                        if (UserKnowledgeStore.SetEnabled(
+                                entry.Tag, entry.Content, enabled, false))
+                        {
+                            userLibraryChanged = true;
+                        }
+                    }
                     entry.IsEnabled = enabled;
                     changed++;
                 }
+            }
+
+            if (userLibraryChanged)
+            {
+                UserKnowledgeStore.SavePending();
             }
 
             if (changed > 0)
@@ -497,10 +513,30 @@ namespace RimTalkCommonKnowledge
         private void CommitDeleteEntries()
         {
             List<string> idsToDelete = new List<string>(selectedIds);
+            bool userLibraryChanged = false;
 
             for (int i = 0; i < idsToDelete.Count; i++)
             {
-                RimTalkMemoryBridge.Remove(idsToDelete[i]);
+                string id = idsToDelete[i];
+
+                // D73：删除用户库条目时登记 retired，其他存档读档会清理旧版本；
+                // 非用户库条目（预设 / 其它）保持既有 D22 补回口径。
+                KnowledgeEntrySnapshot entry;
+                if (byId.TryGetValue(id, out entry)
+                    && UserKnowledgeStore.ContainsKey(entry.Tag, entry.Content))
+                {
+                    if (UserKnowledgeStore.Retire(entry.Tag, entry.Content, false))
+                    {
+                        userLibraryChanged = true;
+                    }
+                }
+
+                RimTalkMemoryBridge.Remove(id);
+            }
+
+            if (userLibraryChanged)
+            {
+                UserKnowledgeStore.SavePending();
             }
 
             // 子页只存 id 引用：逐条从全部子页中剔除，避免悬空 id

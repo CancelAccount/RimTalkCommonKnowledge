@@ -181,6 +181,18 @@ namespace RimTalkCommonKnowledge
         public const int DEFAULT_XENOTYPE_GENE_COUNT = 4;
 
         /// <summary>
+        /// 人类基准体型（<c>RaceProperties.baseBodySize</c> 的默认值）。
+        /// 异种人条目写体型时以它为「1 倍」，落在这个值附近则改用「与普通人类相当」的表述。
+        /// </summary>
+        public const float BODY_SIZE_HUMAN_BASELINE = 1f;
+
+        /// <summary>
+        /// 判「体型与人类相当」的容差：社区种族常写 0.99 / 1.0 这类近似值，
+        /// 差值小于本值时不再输出「0.99 倍」这种没有信息量的数字。
+        /// </summary>
+        public const float BODY_SIZE_HUMAN_EPSILON = 0.01f;
+
+        /// <summary>
         /// 是否启用「定义原文让位」：
         /// 为真时，社区库已覆盖同名 Def 则省略本 mod 条目的定义原文段。
         /// 关闭原因：核实社区条目内容同样取自 Def 描述（标签即 Def 名，并非更详细的文学化改写），
@@ -333,14 +345,17 @@ namespace RimTalkCommonKnowledge
 
         // ---------- 启动包信息与注入合计日志 ----------
 
-        /// <summary>启动日志：本次运行加载的是 Debug 包还是 Release 包。{0}=包类型文案。</summary>
-        public const string LOG_MOD_BUILD = "炒饭智能正在为边缘世界写入常识，当前版本：{0}。";
+        /// <summary>启动横幅口号：将整段按主题色染色输出（见 KnowledgeLogConfig.Emphasize）。</summary>
+        public const string LOG_STARTUP_SLOGAN = "炒饭智能正在为边缘世界写入常识";
+
+        /// <summary>启动横幅的包类型段格式（不染色，紧跟在染色口号之后）。{0}=包类型文案。</summary>
+        public const string LOG_MOD_BUILD = "｜包类型：{0}";
 
         /// <summary>包类型文案：Debug 包（本地开发 / 调试用）。</summary>
-        public const string MOD_BUILD_DEBUG = "Debug（调试版）";
+        public const string MOD_BUILD_DEBUG = "调试版（Debug）";
 
         /// <summary>包类型文案：Release 包（发行版）。</summary>
-        public const string MOD_BUILD_RELEASE = "Release（发行版）";
+        public const string MOD_BUILD_RELEASE = "发行版（Release）";
 
         /// <summary>初始化完成日志：本次注入的合计条数。{0}=派系条数，{1}=异种人条数。</summary>
         public const string LOG_INJECTION_TOTAL = "常识注入完成：派系 {0} 条，异种人 {1} 条。";

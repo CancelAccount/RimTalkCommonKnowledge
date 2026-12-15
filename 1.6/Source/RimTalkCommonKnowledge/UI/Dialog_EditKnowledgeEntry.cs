@@ -422,6 +422,9 @@ namespace RimTalkCommonKnowledge
                     errorMessage = FactionKnowledgeConfig.EDITOR_ADD_FAILED;
                     return;
                 }
+
+                // D72：新增的玩家自建条目自动写入用户库（开关关闭时内部直接跳过）。
+                UserKnowledgeStore.UpsertFromLibrary(id, enabledValue, null, null);
             }
             else
             {
@@ -432,6 +435,13 @@ namespace RimTalkCommonKnowledge
                 {
                     errorMessage = FactionKnowledgeConfig.EDITOR_SAVE_FAILED;
                     return;
+                }
+
+                // D72：仅用户库条目写穿；预设库 / 其它条目保持“只在本存档修改”的既有口径。
+                if (UserKnowledgeStore.ContainsKey(snapshot.Tag, snapshot.Content))
+                {
+                    UserKnowledgeStore.UpsertFromLibrary(
+                        snapshot.Id, enabledValue, snapshot.Tag, snapshot.Content);
                 }
 
                 // 按锁定开关更新：勾选（默认）即保存自动锁定，取消即解锁（D52 / D55）。

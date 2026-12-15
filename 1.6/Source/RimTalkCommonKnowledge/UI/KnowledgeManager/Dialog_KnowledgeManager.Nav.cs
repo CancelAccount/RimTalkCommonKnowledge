@@ -61,8 +61,16 @@ namespace RimTalkCommonKnowledge
                     FactionKnowledgeConfig.MANAGER_NAV_INDENT, viewWidth);
             }
 
-            // 玩家自建固定分类
+            // 玩家自建固定分类 + 跨存档子行（仅库内有用户库条目时显示）
             height += MeasureNavRow(FactionKnowledgeConfig.MANAGER_NAV_USER, 0f, viewWidth);
+            if (userLibraryEntryCount > 0)
+            {
+                height += MeasureNavRow(
+                    string.Format(
+                        FactionKnowledgeConfig.MANAGER_PAGE_ROW_FORMAT,
+                        FactionKnowledgeConfig.MANAGER_NAV_USER_LIBRARY, userLibraryEntryCount),
+                    FactionKnowledgeConfig.MANAGER_NAV_INDENT, viewWidth);
+            }
 
             // 预设库分组：库内无任何预设库条目时整组不占位（未订阅 mod 不建空节点）
             if (visibleBlocks.Count > 0)
@@ -204,11 +212,30 @@ namespace RimTalkCommonKnowledge
                     new Rect(0f, y, viewRect.width, rowHeight),
                     FactionKnowledgeConfig.MANAGER_NAV_USER,
                     0f,
-                    navMode == NavMode.User))
+                    navMode == NavMode.User || navMode == NavMode.UserLibrary))
             {
                 SwitchNav(NavMode.User, null, null, -1);
             }
             y += rowHeight;
+
+            // 跨存档子行（仅库内有用户库条目时显示；标签带计数）
+            if (userLibraryEntryCount > 0)
+            {
+                string userLibraryLabel = string.Format(
+                    FactionKnowledgeConfig.MANAGER_PAGE_ROW_FORMAT,
+                    FactionKnowledgeConfig.MANAGER_NAV_USER_LIBRARY, userLibraryEntryCount);
+                rowHeight = MeasureNavRow(
+                    userLibraryLabel, FactionKnowledgeConfig.MANAGER_NAV_INDENT, viewRect.width);
+                if (DrawNavRow(
+                        new Rect(0f, y, viewRect.width, rowHeight),
+                        userLibraryLabel,
+                        FactionKnowledgeConfig.MANAGER_NAV_INDENT,
+                        navMode == NavMode.UserLibrary))
+                {
+                    SwitchNav(NavMode.UserLibrary, null, null, -1);
+                }
+                y += rowHeight;
+            }
 
             // 预设库分组：库内无任何预设库条目时整组不显示（未订阅 mod 不建空节点）
             if (visibleBlocks.Count > 0)

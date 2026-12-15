@@ -44,6 +44,18 @@ namespace RimTalkCommonKnowledge
         /// </summary>
         public bool enableBuiltinKnowledgeImport;
 
+        /// <summary>
+        /// 玩家常识库跨存档开关（D72 / D79）：开启后管理页的玩家自建条目写入用户目录，
+        /// 并在新档 / 读档时自动同步；关闭后不读不写，已有条目留在存档内。
+        /// </summary>
+        public bool enableUserKnowledge = true;
+
+        /// <summary>
+        /// 是否已完成存量玩家自建条目的一次性导出（D77）。
+        /// 迁移成功后置真，避免每次读档重复扫描；手工按钮可强制重跑。
+        /// </summary>
+        public bool userKnowledgeBootstrapped;
+
         // ==================== 派系常识内容段 ====================
 
         /// <summary>是否写入「基础身份」段。</summary>
@@ -117,6 +129,10 @@ namespace RimTalkCommonKnowledge
                 FactionKnowledgeConfig.SETTINGS_KEY_ENABLE_KNOWLEDGE_BASE_IMPORT, true);
             Scribe_Values.Look(ref enableBuiltinKnowledgeImport,
                 FactionKnowledgeConfig.SETTINGS_KEY_ENABLE_BUILTIN_KNOWLEDGE_IMPORT, false);
+            Scribe_Values.Look(ref enableUserKnowledge,
+                FactionKnowledgeConfig.SETTINGS_KEY_ENABLE_USER_KNOWLEDGE, true);
+            Scribe_Values.Look(ref userKnowledgeBootstrapped,
+                FactionKnowledgeConfig.SETTINGS_KEY_USER_KNOWLEDGE_BOOTSTRAPPED, false);
 
             Scribe_Values.Look(ref includeIdentity, FactionKnowledgeConfig.SETTINGS_KEY_INCLUDE_IDENTITY, true);
             Scribe_Values.Look(ref includeIdeology, FactionKnowledgeConfig.SETTINGS_KEY_INCLUDE_IDEOLOGY, true);
@@ -237,6 +253,37 @@ namespace RimTalkCommonKnowledge
             {
                 FactionInfoSettings s = Instance;
                 return s != null && s.enableBuiltinKnowledgeImport;
+            }
+        }
+
+        /// <summary>生效的玩家常识库跨存档开关（未载入时按默认「开」处理）。</summary>
+        public static bool EnableUserKnowledge
+        {
+            get
+            {
+                FactionInfoSettings s = Instance;
+                return s == null || s.enableUserKnowledge;
+            }
+        }
+
+        /// <summary>
+        /// 是否已完成存量玩家自建条目的一次性导出（D77）。
+        /// 设置未载入时返回 <c>false</c>，下次载入后重试。
+        /// </summary>
+        public static bool UserKnowledgeBootstrapped
+        {
+            get
+            {
+                FactionInfoSettings s = Instance;
+                return s != null && s.userKnowledgeBootstrapped;
+            }
+            set
+            {
+                FactionInfoSettings s = Instance;
+                if (s != null)
+                {
+                    s.userKnowledgeBootstrapped = value;
+                }
             }
         }
 

@@ -15,6 +15,12 @@ namespace RimTalkCommonKnowledge
         /// <summary>重建全量快照与两级索引，并清理已失效的勾选与子页选中态。</summary>
         private void Rebuild()
         {
+            // 分类需要用户库键集合；开关关闭时不读盘（与「关闭后不读不写」口径一致）。
+            if (FactionInfoSettings.EnableUserKnowledge)
+            {
+                UserKnowledgeStore.EnsureLoaded();
+            }
+
             allEntries = RimTalkMemoryBridge.IsLibraryAvailable
                 ? RimTalkMemoryBridge.GetAllSnapshots()
                 : new List<KnowledgeEntrySnapshot>();
@@ -63,16 +69,22 @@ namespace RimTalkCommonKnowledge
         {
             factionEntryCount = 0;
             xenotypeEntryCount = 0;
+            userLibraryEntryCount = 0;
 
             for (int i = 0; i < allEntries.Count; i++)
             {
-                if (IsFactionEntry(allEntries[i]))
+                KnowledgeEntrySnapshot entry = allEntries[i];
+                if (IsFactionEntry(entry))
                 {
                     factionEntryCount++;
                 }
-                else if (IsXenotypeEntry(allEntries[i]))
+                else if (IsXenotypeEntry(entry))
                 {
                     xenotypeEntryCount++;
+                }
+                else if (IsUserLibraryEntry(entry))
+                {
+                    userLibraryEntryCount++;
                 }
             }
         }
@@ -145,15 +157,23 @@ namespace RimTalkCommonKnowledge
             }
         }
 
-        /// <summary>模组行是否有任一条目的「标签 + 内容」键命中当前库。</summary>
+        /// <summary>模组行是否有任一条目的「标签 + 内容」键命中当前库（用户库条目不算预设来源）。</summary>
         /// <param name="mod">来源索引中的一个模组行。</param>
         private bool HasAnyEntry(KnowledgeSourceIndex.ModGroup mod)
         {
             for (int i = 0; i < mod.Keys.Count; i++)
             {
-                if (byKey.ContainsKey(mod.Keys[i]))
+                List<KnowledgeEntrySnapshot> bucket;
+                if (!byKey.TryGetValue(mod.Keys[i], out bucket))
                 {
-                    return true;
+                    continue;
+                }
+                for (int j = 0; j < bucket.Count; j++)
+                {
+                    if (!IsUserLibraryEntry(bucket[j]))
+                    {
+                        return true;
+                    }
                 }
             }
             return false;
@@ -215,6 +235,14 @@ namespace RimTalkCommonKnowledge
             string block;
             string mod;
             return KnowledgeSourceIndex.TryGetSource(entry.Tag, entry.Content, out block, out mod);
+        }
+
+        /// <summary>条目是否位于用户目录（跨存档库）。</summary>
+        private static bool IsUserLibraryEntry(KnowledgeEntrySnapshot entry)
+        {
+            return FactionInfoSettings.EnableUserKnowledge
+                && entry != null
+                && UserKnowledgeStore.ContainsKey(entry.Tag, entry.Content);
         }
 
     }

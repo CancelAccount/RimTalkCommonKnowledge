@@ -1,0 +1,8 @@
+﻿"packageId"	"modName"	"version"	"defName"	"label"	"descLen"	"descHead"	"file"
+"ancot.kiirorace"	"Kiiro Race"	"1.6"	"Kiiro_Race"	"kiiro race"	"1680"	"A humanoid species with cat-like ears and cat-tailed limbs, the kiiro race. As natives who"	"1.6\Defs\ThingDefs_Race\Race_Kiiro.xml"
+"ancot.milirarace"	"Milira Race"	"1.6"	"Milian_Race"	"Milian"	"7"	"Milian."	"1.6\Defs\ThingDefs_Races\Race_Milian.xml"
+"ancot.milirarace"	"Milira Race"	"1.6"	"Milira_Race"	"Milira"	"1623"	"An ancient species that soars through the skies, the elves of the heavens, known as Milira"	"1.6\Defs\ThingDefs_Races\Race_Milira.xml"
+"hentailoliteam.axolotl"	"MoeLotl Race"	"1.6"	"Axolotl"	"MoeLotl"	"81"	"A humanoid species with regenerative abilities, harboring potent internal energy."	"1.6\Defs\Axolotl_PawnDefs\Axolotl_PawnSetDefs\Races_Axolotllike.xml"
+"solaris.ratkinracemod"	"NewRatkinPlus"	"1.6"	"Ratkin"	"Ratkin"	"107"	"설치류 유전자와 흡사한 인간입니다. 출처는 알 수 없으나 주로 농경사회를 기반으로 한 왕정을 이루고 살고 있습니다. 여성 개체가 남성보다 많으며 외부에서 보았을때"	"1.6\Defs\ThingDefs_Races\Races_Rakinlike.xml"
+"solaris.ratkinracemod"	"NewRatkinPlus"	"1.5"	"Ratkin_Su"	"Ratkin subject"	"0"	""	"1.5\Defs\ThingDefs_Races\Races_Rakinlike.xml"
+"melondove.wolfeinrace"	"Wolfein Race"	"1.6"	"Wolfein_Race"	"Wolfein race"	"1478"	"The Wolfein are a nocturnal humanoid species, gifted with night vision and hearing far sup"	"1.6\Defs\ThingDefs_Race\Race_Wolfein.xml"

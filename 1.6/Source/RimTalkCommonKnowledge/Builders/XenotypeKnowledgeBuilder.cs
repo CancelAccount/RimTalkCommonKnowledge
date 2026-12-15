@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using RimWorld;
 using Verse;
@@ -392,12 +393,157 @@ namespace RimTalkCommonKnowledge
             return false;
         }
 
+        // ==================== 异种人 → 种族（体型） ====================
+
+        /// <summary>
+        /// 建立「异种人 → 其所属种族」索引，供异种人条目补「体型」段。
+        /// </summary>
+        /// <remarks>
+        /// 只保留**非人类**人形种族：人类的基准体型恒为 1，写进条目只是噪声。
+        /// 同一异种人若在不同派系 / 兵种上被不同种族（含人类）使用，视为口径不唯一、整体不收录——
+        /// 宁可少写，也不写出可能错误的体型。
+        /// <para>
+        /// 来源与 <see cref="CollectExplicitXenotypes"/> 同口径：派系级（仅当 <c>kind.useFactionXenotypes</c>）
+        /// ∪ 主理念 <c>memes[].xenotypeSet</c> ∪ 兵种级 <c>kind.xenotypeSet</c>，
+        /// 逐兵种按 <c>PawnKindDef.race</c> 建立关联。
+        /// </para>
+        /// </remarks>
+        /// <param name="factions">目标派系集合。</param>
+        /// <returns>异种人 → 代表种族；未启用 Biotech 或无法确定时为空字典。</returns>
+        public static Dictionary<XenotypeDef, ThingDef> BuildXenotypeRaceIndex(List<Faction> factions)
+        {
+            Dictionary<XenotypeDef, ThingDef> index = new Dictionary<XenotypeDef, ThingDef>();
+            if (!ModsConfig.BiotechActive || factions == null)
+            {
+                return index;
+            }
+
+            HashSet<XenotypeDef> ambiguous = new HashSet<XenotypeDef>();
+
+            for (int i = 0; i < factions.Count; i++)
+            {
+                Faction faction = factions[i];
+                FactionDef def = faction != null ? faction.def : null;
+                if (def == null || def.pawnGroupMakers == null)
+                {
+                    continue;
+                }
+
+                for (int j = 0; j < def.pawnGroupMakers.Count; j++)
+                {
+                    PawnGroupMaker groupMaker = def.pawnGroupMakers[j];
+                    if (groupMaker == null || groupMaker.options == null)
+                    {
+                        continue;
+                    }
+                    for (int k = 0; k < groupMaker.options.Count; k++)
+                    {
+                        PawnGenOption option = groupMaker.options[k];
+                        PawnKindDef kind = option != null ? option.kind : null;
+                        ThingDef race = kind != null ? kind.race : null;
+                        if (race == null || race.race == null || race.race.IsMechanoid)
+                        {
+                            continue;
+                        }
+
+                        // 派系级只在兵种未关闭 useFactionXenotypes 时参与；主理念与兵种级为无条件累加
+                        if (kind.useFactionXenotypes)
+                        {
+                            AddRaceMapping(index, ambiguous, def.xenotypeSet, race);
+                        }
+                        AddMemeRaceMappings(index, ambiguous, faction, race);
+                        AddRaceMapping(index, ambiguous, kind.xenotypeSet, race);
+                    }
+                }
+            }
+
+            // 剔除「人类参与过」与「多种族共用」的模糊项，只留确定的非人类种族
+            List<XenotypeDef> remove = new List<XenotypeDef>();
+            foreach (KeyValuePair<XenotypeDef, ThingDef> pair in index)
+            {
+                if (ambiguous.Contains(pair.Key) || pair.Value == ThingDefOf.Human)
+                {
+                    remove.Add(pair.Key);
+                }
+            }
+            for (int i = 0; i < remove.Count; i++)
+            {
+                index.Remove(remove[i]);
+            }
+            return index;
+        }
+
+        /// <summary>
+        /// 把一个异种人集合按 <paramref name="race"/> 记入索引；
+        /// 同一异种人对应不同种族时标为模糊，最终整体剔除。
+        /// </summary>
+        private static void AddRaceMapping(
+            Dictionary<XenotypeDef, ThingDef> index, HashSet<XenotypeDef> ambiguous,
+            XenotypeSet set, ThingDef race)
+        {
+            if (set == null || race == null || race.race == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < set.Count; i++)
+            {
+                XenotypeChance item = set[i];
+                if (item == null || item.xenotype == null || item.xenotype == XenotypeDefOf.Baseliner)
+                {
+                    continue;
+                }
+
+                ThingDef existing;
+                if (index.TryGetValue(item.xenotype, out existing))
+                {
+                    if (existing != race)
+                    {
+                        ambiguous.Add(item.xenotype);
+                    }
+                    continue;
+                }
+                index[item.xenotype] = race;
+            }
+        }
+
+        /// <summary>
+        /// 把派系主理念各信条声明的异种人按 <paramref name="race"/> 记入索引。
+        /// 游戏在 <c>PawnGenerator.XenotypesAvailableFor</c> 中对每个兵种无条件累加信条集合。
+        /// </summary>
+        private static void AddMemeRaceMappings(
+            Dictionary<XenotypeDef, ThingDef> index, HashSet<XenotypeDef> ambiguous,
+            Faction faction, ThingDef race)
+        {
+            if (faction == null || faction.ideos == null || faction.ideos.PrimaryIdeo == null)
+            {
+                return;
+            }
+
+            List<MemeDef> memes = faction.ideos.PrimaryIdeo.memes;
+            if (memes == null)
+            {
+                return;
+            }
+            for (int i = 0; i < memes.Count; i++)
+            {
+                if (memes[i] != null)
+                {
+                    AddRaceMapping(index, ambiguous, memes[i].xenotypeSet, race);
+                }
+            }
+        }
+
         // ==================== 异种人常识条目 ====================
 
         /// <summary>
-        /// 为单个异种人构建一条常识：<c>tag</c> = 异种人名（<c>LabelCap</c>），内容含「是什么 / 标志性基因 / 出没派系」三段。
+        /// 为单个异种人构建一条常识：<c>tag</c> = 异种人名（<c>LabelCap</c>），
+        /// 内容含「是什么 / 体型 / 寿命 / 标志性基因 / 出没派系」五段（后四段按数据与开关判缺）。
         /// </summary>
         /// <param name="xenotype">目标异种人。</param>
+        /// <param name="race">
+        /// 该异种人对应的**非人类**种族，用于写入体型与寿命段；无法确定或无相关数据时传 <c>null</c>，整段跳过。
+        /// </param>
         /// <param name="factionNames">该异种人出没的派系名（反向索引结果），可为空。</param>
         /// <param name="suppressDescription">
         /// 为真时**省略 ① 段的定义原文**、退用只留异种人名的模板
@@ -406,7 +552,7 @@ namespace RimTalkCommonKnowledge
         /// <param name="tag">输出：触发标签。</param>
         /// <param name="content">输出：单行注入内容。</param>
         public static bool TryBuild(
-            XenotypeDef xenotype, List<string> factionNames, bool suppressDescription,
+            XenotypeDef xenotype, ThingDef race, List<string> factionNames, bool suppressDescription,
             out string tag, out string content)
         {
             tag = null;
@@ -437,10 +583,16 @@ namespace RimTalkCommonKnowledge
                 ? string.Format(FactionKnowledgeConfig.XENOTYPE_SEG_INTRO_BARE, label)
                 : string.Format(FactionKnowledgeConfig.XENOTYPE_SEG_INTRO, label, description));
 
-            // ② 标志性基因（无基因 → 固定文案；有基因 → 按游戏展示顺序取前 N）
+            // ② 体型（仅有非人类种族可读时输出；人类异种人体型恒为 1，写出来只是噪声）
+            AppendBodySizeSection(builder, race);
+
+            // ③ 寿命（仅有非人类种族可读时输出；HAR 种族的寿命常与人类不同）
+            AppendLifeExpectancySection(builder, race);
+
+            // ④ 标志性基因（无基因 → 固定文案；有基因 → 按游戏展示顺序取前 N）
             AppendGeneSection(builder, xenotype);
 
-            // ③ 出没派系（属于双向引用，见 FR-7 / D13：关闭后本段与派系 ⑤ 段一并缺席）
+            // ⑤ 出没派系（属于双向引用：关闭后本段与派系成员构成段一并缺席）
             if (FactionInfoSettings.IncludeFactionXenotypeRefs &&
                 factionNames != null && factionNames.Count > 0)
             {
@@ -454,7 +606,50 @@ namespace RimTalkCommonKnowledge
         }
 
         /// <summary>
-        /// 追加②「标志性基因」段：<c>genes</c> 为空 → 固定文案；否则按游戏自身展示顺序取前 N 个。
+        /// 追加②「体型」段：<paramref name="race"/> 可读时写「人类体型的倍数」；
+        /// 与人类一致（差值在容差内）时写固定句，避免「1 倍」这类机械表述。
+        /// 读不到种族（人类异种人 / 数据缺失）时整段跳过。
+        /// </summary>
+        private static void AppendBodySizeSection(StringBuilder builder, ThingDef race)
+        {
+            float bodySize;
+            if (!RaceKnowledgeBuilder.TryGetBaseBodySize(race, out bodySize) || bodySize <= 0f)
+            {
+                return;
+            }
+
+            if (Math.Abs(bodySize - FactionKnowledgeConfig.BODY_SIZE_HUMAN_BASELINE) <
+                FactionKnowledgeConfig.BODY_SIZE_HUMAN_EPSILON)
+            {
+                builder.Append(FactionKnowledgeConfig.XENOTYPE_SEG_BODY_SIZE_HUMAN);
+                return;
+            }
+
+            builder.Append(string.Format(
+                FactionKnowledgeConfig.XENOTYPE_SEG_BODY_SIZE,
+                bodySize.ToString("0.##", CultureInfo.InvariantCulture)));
+        }
+
+        /// <summary>
+        /// 追加③「寿命」段：所属种族可读时写「该种族平均寿命约为 X 岁」。
+        /// HAR / alien race 的寿命常与普通人类不同（如绮罗 100 岁、米莉拉 750 岁），
+        /// 不写会让异种人条目缺失这一关键生理差异。
+        /// 读不到种族（人类异种人 / 数据缺失）或寿命值非正时整段跳过。
+        /// </summary>
+        private static void AppendLifeExpectancySection(StringBuilder builder, ThingDef race)
+        {
+            int lifeExpectancy;
+            if (!RaceKnowledgeBuilder.TryGetLifeExpectancy(race, out lifeExpectancy))
+            {
+                return;
+            }
+
+            builder.Append(string.Format(
+                FactionKnowledgeConfig.XENOTYPE_SEG_LIFESPAN, lifeExpectancy));
+        }
+
+        /// <summary>
+        /// 追加④「标志性基因」段：<c>genes</c> 为空 → 固定文案；否则按游戏自身展示顺序取前 N 个。
         /// N 取设置项 <c>xenotypeGeneCount</c>（默认 4），为 0 时整段跳过。
         /// </summary>
         private static void AppendGeneSection(StringBuilder builder, XenotypeDef xenotype)

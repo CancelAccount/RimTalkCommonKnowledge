@@ -29,6 +29,9 @@ namespace RimTalkCommonKnowledge
         /// <summary>是否跳过重复条目（默认开启）。</summary>
         private bool skipDuplicates = true;
 
+        /// <summary>是否同时写入玩家常识库（跨存档；默认跟随用户库开关）。</summary>
+        private bool saveToUserLibrary;
+
         /// <summary>当前校验错误信息；无错误为空字符串。</summary>
         private string errorMessage = string.Empty;
 
@@ -46,6 +49,9 @@ namespace RimTalkCommonKnowledge
 
             // 自动以剪贴板内容作为初始文本，省一次粘贴；剪贴板为空时给空串。
             textBuffer = GUIUtility.systemCopyBuffer ?? string.Empty;
+
+            // D72：用户库开关开启时默认同时存入，便于导入条目跨存档复用。
+            saveToUserLibrary = FactionInfoSettings.EnableUserKnowledge;
 
             InitWindow();
         }
@@ -124,6 +130,16 @@ namespace RimTalkCommonKnowledge
                 new Rect(inRect.x, y, inRect.width, fieldHeight),
                 FactionKnowledgeConfig.IMPORTER_SKIP_DUPLICATES,
                 ref skipDuplicates);
+            y += fieldHeight;
+
+            // 同时存入玩家常识库（跨存档）
+            Rect userLibraryRect = new Rect(inRect.x, y, inRect.width, fieldHeight);
+            Widgets.CheckboxLabeled(
+                userLibraryRect,
+                FactionKnowledgeConfig.IMPORTER_SAVE_TO_USER_LIBRARY,
+                ref saveToUserLibrary);
+            TooltipHandler.TipRegion(
+                userLibraryRect, FactionKnowledgeConfig.IMPORTER_SAVE_TO_USER_LIBRARY_TIP);
             y += fieldHeight;
 
             // 统计行（灰色）或未去重警告（红色）
@@ -241,25 +257,47 @@ namespace RimTalkCommonKnowledge
                 errorMessage = FactionKnowledgeConfig.IMPORTER_ERROR_EMPTY;
                 return;
             }
-            if (skipDuplicates && importLines.Count == 0)
+            if (skipDuplicates && importLines.Count == 0 && !saveToUserLibrary)
             {
                 errorMessage = FactionKnowledgeConfig.IMPORTER_ERROR_ALL_DUPLICATE;
                 return;
             }
 
-            // 行之间用 LF 连接；上游按 CR/LF 再拆，口径一致。
-            string payload = string.Join("\n", importLines);
-            int count = RimTalkMemoryBridge.ImportEntries(payload);
-            if (count <= 0)
+            // 上游导入：行之间用 LF 连接；上游按 CR/LF 再拆，口径一致。
+            int count = 0;
+            if (importLines.Count > 0)
+            {
+                string payload = string.Join("\n", importLines);
+                count = RimTalkMemoryBridge.ImportEntries(payload);
+            }
+
+            // D72：同时存入玩家常识库。这里用原始文本而非去重后的行，
+            // 以便把“库内已有、但用户库没有”的条目提升为跨存档条目。
+            int savedToUserLibrary = saveToUserLibrary
+                ? UserKnowledgeStore.ImportText(textBuffer, "导入框")
+                : 0;
+
+            if (count <= 0 && savedToUserLibrary <= 0)
             {
                 errorMessage = FactionKnowledgeConfig.EDITOR_SAVE_FAILED;
                 return;
             }
 
             errorMessage = string.Empty;
-            Messages.Message(
-                string.Format(FactionKnowledgeConfig.IMPORTER_RESULT_FORMAT, count),
-                MessageTypeDefOf.SilentInput);
+            if (count > 0)
+            {
+                Messages.Message(
+                    string.Format(FactionKnowledgeConfig.IMPORTER_RESULT_FORMAT, count),
+                    MessageTypeDefOf.SilentInput);
+            }
+            if (savedToUserLibrary > 0)
+            {
+                Messages.Message(
+                    string.Format(
+                        FactionKnowledgeConfig.IMPORTER_USER_LIBRARY_RESULT_FORMAT,
+                        savedToUserLibrary),
+                    MessageTypeDefOf.SilentInput);
+            }
 
             if (onImported != null)
             {

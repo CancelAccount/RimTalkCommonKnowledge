@@ -1,5 +1,6 @@
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -84,6 +85,7 @@ namespace RimTalkCommonKnowledge
             listing.Begin(viewRect);
 
             AppendInjectionSection(listing);
+            AppendUserKnowledgeSection(listing);
             AppendFactionSectionToggles(listing);
             AppendImportanceSection(listing);
             AppendXenotypeSection(listing);
@@ -140,6 +142,79 @@ namespace RimTalkCommonKnowledge
                 FactionKnowledgeConfig.MOD_SETTINGS_ENABLE_BUILTIN_KNOWLEDGE_IMPORT,
                 ref Settings.enableBuiltinKnowledgeImport,
                 FactionKnowledgeConfig.MOD_SETTINGS_ENABLE_BUILTIN_KNOWLEDGE_IMPORT_TIP);
+        }
+
+        /// <summary>
+        /// 「玩家常识库」分组（D72 / D79）：跨存档开关、目录显示 / 复制、重新载入、
+        /// 一次性迁移当前玩家自建条目、清空旧版本回收记录。
+        /// </summary>
+        /// <param name="listing">设置页列表。</param>
+        private void AppendUserKnowledgeSection(Listing_Standard listing)
+        {
+            AppendSectionHeader(listing, FactionKnowledgeConfig.MOD_SETTINGS_SECTION_USER_KNOWLEDGE);
+
+            listing.CheckboxLabeled(
+                FactionKnowledgeConfig.MOD_SETTINGS_ENABLE_USER_KNOWLEDGE,
+                ref Settings.enableUserKnowledge,
+                FactionKnowledgeConfig.MOD_SETTINGS_ENABLE_USER_KNOWLEDGE_TIP);
+
+            // 迁移误伤提示：自动迁移与下方手工迁移按钮共用同一判定口径。
+            listing.Label(FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_MIGRATION_WARNING);
+            listing.Gap();
+
+            string root = UserKnowledgeStore.RootDir;
+            listing.Label(string.Format(
+                FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_PATH_FORMAT,
+                root ?? "(不可用)"));
+
+            Rect copyRect = listing.GetRect(FactionKnowledgeConfig.MOD_SETTINGS_BUTTON_HEIGHT);
+            if (Widgets.ButtonText(
+                    copyRect, FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_COPY_PATH))
+            {
+                GUIUtility.systemCopyBuffer = root ?? string.Empty;
+                Messages.Message(
+                    FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_COPIED,
+                    MessageTypeDefOf.SilentInput);
+            }
+
+            Rect reloadRect = listing.GetRect(FactionKnowledgeConfig.MOD_SETTINGS_BUTTON_HEIGHT);
+            if (Widgets.ButtonText(
+                    reloadRect, FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_RELOAD))
+            {
+                UserKnowledgeStore.Reload();
+                Messages.Message(
+                    FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_RELOADED,
+                    MessageTypeDefOf.SilentInput);
+            }
+
+            Rect bootstrapRect = listing.GetRect(FactionKnowledgeConfig.MOD_SETTINGS_BUTTON_HEIGHT);
+            if (Widgets.ButtonText(
+                    bootstrapRect, FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_BOOTSTRAP))
+            {
+                int count = UserKnowledgeImporter.ImportCurrentPlayerEntries(true);
+                Messages.Message(
+                    string.Format(
+                        FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_BOOTSTRAP_RESULT_FORMAT,
+                        count),
+                    MessageTypeDefOf.SilentInput);
+            }
+            TooltipHandler.TipRegion(
+                bootstrapRect, FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_BOOTSTRAP_TIP);
+
+            Rect clearRect = listing.GetRect(FactionKnowledgeConfig.MOD_SETTINGS_BUTTON_HEIGHT);
+            if (Widgets.ButtonText(
+                    clearRect, FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_CLEAR_RETIRED))
+            {
+                if (UserKnowledgeStore.ClearRetired())
+                {
+                    Messages.Message(
+                        FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_CLEAR_RETIRED_RESULT,
+                        MessageTypeDefOf.SilentInput);
+                }
+            }
+            TooltipHandler.TipRegion(
+                clearRect, FactionKnowledgeConfig.MOD_SETTINGS_USER_KNOWLEDGE_CLEAR_RETIRED_TIP);
+            listing.Gap();
         }
 
         /// <summary>「派系常识内容段」分组：四个段开关（普通派系；我方派系条目固定写全）。</summary>

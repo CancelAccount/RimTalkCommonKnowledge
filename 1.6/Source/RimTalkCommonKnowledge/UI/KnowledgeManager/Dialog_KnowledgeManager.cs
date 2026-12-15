@@ -42,6 +42,9 @@ namespace RimTalkCommonKnowledge
             /// <summary>既非本 mod、也不在随包预设库中的条目。</summary>
             User,
 
+            /// <summary>位于用户目录（跨存档）的玩家自建条目。</summary>
+            UserLibrary,
+
             /// <summary>某一预设块下的全部条目（含其全部模组）。</summary>
             Block,
 
@@ -109,6 +112,9 @@ namespace RimTalkCommonKnowledge
 
         /// <summary>库内本 mod 异种人信息条目数（重建时统计，为 0 则不显示对应导航子行）。</summary>
         private int xenotypeEntryCount;
+
+        /// <summary>库内位于用户目录（跨存档）的条目数（重建时统计，为 0 则不显示对应导航子行）。</summary>
+        private int userLibraryEntryCount;
 
         // ---------- 搜索与列表缓存 ----------
 

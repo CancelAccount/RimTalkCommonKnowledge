@@ -41,15 +41,21 @@ namespace RimTalkCommonKnowledge
         /// 启动横幅：由 <see cref="FactionInfoMod"/> 在构造期（主菜单阶段）调用一次，
         /// 表明本 mod 已被引擎加载，并报出本次运行是 Debug 包还是 Release 包（FR-8）。
         /// 与「进档后才有的注入汇总」分开，便于一眼确认 mod 是否真的被加载。
-        /// 横幅属 mod 级事件，模块段固定为 <see cref="KnowledgeLogConfig.MODULE_CORE"/>。
+        /// 横幅格式分三块：
+        /// 两级前缀合并为一段染色标签（淡黄）；口号染色且加粗（同主题色）；
+        /// 包类型段无富文本，以全角竖线与口号分隔。
+        /// 横幅属 mod 级事件，模块段固定为 <see cref="KnowledgeLogConfig.MODULE_CORE"/>，
+        /// 输出直接走 <see cref="Log.Message"/> 而非 <see cref="Summary"/>（后者是常规两段式前缀）。
         /// </summary>
         public static void Startup()
         {
-            Summary(KnowledgeLogConfig.MODULE_CORE, string.Format(
-                FactionKnowledgeConfig.LOG_MOD_BUILD,
-                FactionKnowledgeConfig.IS_DEBUG_BUILD
-                    ? FactionKnowledgeConfig.MOD_BUILD_DEBUG
-                    : FactionKnowledgeConfig.MOD_BUILD_RELEASE));
+            string buildName = FactionKnowledgeConfig.IS_DEBUG_BUILD
+                ? FactionKnowledgeConfig.MOD_BUILD_DEBUG
+                : FactionKnowledgeConfig.MOD_BUILD_RELEASE;
+            Log.Message(
+                KnowledgeLogConfig.FormatMergedPrefix(KnowledgeLogConfig.MODULE_CORE) + " "
+                + KnowledgeLogConfig.Emphasize(FactionKnowledgeConfig.LOG_STARTUP_SLOGAN)
+                + string.Format(FactionKnowledgeConfig.LOG_MOD_BUILD, buildName));
         }
 
         /// <summary>

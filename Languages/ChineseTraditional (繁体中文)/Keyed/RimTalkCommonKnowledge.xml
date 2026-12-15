@@ -52,6 +52,9 @@
   <!-- ========== 注入內容模板：異種人（首鍵含內容前綴，勿拆） ========== -->
   <RTCK.Tpl.XenotypeIntro>【異種人】{0}：{1}</RTCK.Tpl.XenotypeIntro>
   <RTCK.Tpl.XenotypeIntroBare>【異種人】{0}</RTCK.Tpl.XenotypeIntroBare>
+  <RTCK.Tpl.XenotypeBodySize>體型約為普通人類的{0}倍。</RTCK.Tpl.XenotypeBodySize>
+  <RTCK.Tpl.XenotypeBodySizeHuman>體型與普通人類相當。</RTCK.Tpl.XenotypeBodySizeHuman>
+  <RTCK.Tpl.XenotypeLifespan>該種族的平均壽命約為{0}歲。</RTCK.Tpl.XenotypeLifespan>
   <RTCK.Tpl.XenotypeGenes>標誌性基因：{0}。</RTCK.Tpl.XenotypeGenes>
   <RTCK.Tpl.XenotypeNoGenes>沒有任何特殊基因，是自然演化的人類。</RTCK.Tpl.XenotypeNoGenes>
   <RTCK.Tpl.XenotypeFactions>他們主要在{0}出沒。</RTCK.Tpl.XenotypeFactions>
@@ -197,5 +200,27 @@
   <RTCK.Edt.SaveFailed>儲存失敗：上游庫未找到該條目或寫入異常。</RTCK.Edt.SaveFailed>
   <RTCK.Edt.AddFailed>新增失敗：上游未回傳條目 id。</RTCK.Edt.AddFailed>
   <RTCK.Edt.LockTip>儲存後自動鎖定，定時刷新與讀檔校正都不會覆蓋此條目。</RTCK.Edt.LockTip>
+
+  <!-- ========== 玩家常識庫（跨存檔） ========== -->
+  <RTCK.Mgr.NavUserLibrary>跨存檔</RTCK.Mgr.NavUserLibrary>
+  <RTCK.Mgr.CrossSaveSuffix> · 跨存檔</RTCK.Mgr.CrossSaveSuffix>
+  <RTCK.Imp.SaveToUserLibrary>同時存入玩家常識庫（跨存檔）</RTCK.Imp.SaveToUserLibrary>
+  <RTCK.Imp.SaveToUserLibraryTip>勾選後，本次匯入的有效條目同時寫入使用者目錄，供其他存檔使用。</RTCK.Imp.SaveToUserLibraryTip>
+  <RTCK.Imp.UserLibraryResultFormat>已存入玩家常識庫 {0} 條。</RTCK.Imp.UserLibraryResultFormat>
+  <RTCK.Set.SectionUserKnowledge>玩家常識庫</RTCK.Set.SectionUserKnowledge>
+  <RTCK.Set.EnableUserKnowledge>玩家自建常識跨存檔</RTCK.Set.EnableUserKnowledge>
+  <RTCK.Set.EnableUserKnowledgeTip>開啟後，管理頁新增 / 編輯 / 刪除的玩家自建條目會寫入使用者目錄，並在新檔 / 讀檔時自動同步；關閉後只影響目前存檔。</RTCK.Set.EnableUserKnowledgeTip>
+  <RTCK.Set.UserKnowledgePathFormat>目錄：{0}</RTCK.Set.UserKnowledgePathFormat>
+  <RTCK.Set.UserKnowledgeCopyPath>複製目錄路徑</RTCK.Set.UserKnowledgeCopyPath>
+  <RTCK.Set.UserKnowledgeCopied>玩家常識庫路徑已複製到剪貼簿。</RTCK.Set.UserKnowledgeCopied>
+  <RTCK.Set.UserKnowledgeReload>重新載入玩家常識庫</RTCK.Set.UserKnowledgeReload>
+  <RTCK.Set.UserKnowledgeReloaded>玩家常識庫已重新載入。</RTCK.Set.UserKnowledgeReloaded>
+  <RTCK.Set.UserKnowledgeBootstrap>把目前玩家自建條目存入跨存檔庫</RTCK.Set.UserKnowledgeBootstrap>
+  <RTCK.Set.UserKnowledgeBootstrapTip>把目前存檔中「非本 mod、非預設庫」的條目一次性寫入使用者目錄。注意：其他 mod 自動生成的常識條目也可能被一併遷移，請先確認，或遷移後在管理頁清理。</RTCK.Set.UserKnowledgeBootstrapTip>
+  <RTCK.Set.UserKnowledgeMigrationWarning>注意：首次讀檔或點擊下方「把目前玩家自建條目存入跨存檔庫」時，會把「非本 mod、非預設庫」的條目寫入使用者庫；其他 mod 自動生成的常識條目也可能被一併遷移。不確定時請先關閉上方開關，或遷移後在管理頁清理。</RTCK.Set.UserKnowledgeMigrationWarning>
+  <RTCK.Set.UserKnowledgeBootstrapResultFormat>已存入玩家常識庫 {0} 條。</RTCK.Set.UserKnowledgeBootstrapResultFormat>
+  <RTCK.Set.UserKnowledgeClearRetired>清空舊版本回收記錄</RTCK.Set.UserKnowledgeClearRetired>
+  <RTCK.Set.UserKnowledgeClearRetiredTip>清空後，曾被編輯 / 刪除的舊條目可能被內建庫重新補回。</RTCK.Set.UserKnowledgeClearRetiredTip>
+  <RTCK.Set.UserKnowledgeClearRetiredResult>舊版本回收記錄已清空。</RTCK.Set.UserKnowledgeClearRetiredResult>
 
 </LanguageData>

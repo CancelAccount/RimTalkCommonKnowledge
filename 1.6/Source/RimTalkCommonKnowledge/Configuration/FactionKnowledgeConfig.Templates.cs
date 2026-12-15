@@ -193,13 +193,27 @@ namespace RimTalkCommonKnowledge
         /// <summary>① 是什么（无描述文本时）：{0}=异种人名。同样内嵌异种人内容前缀。</summary>
         public static string XENOTYPE_SEG_INTRO_BARE => "RTCK.Tpl.XenotypeIntroBare".Translate();
 
-        /// <summary>② 标志性基因：{0}=基因列表。</summary>
+        /// <summary>
+        /// ② 体型：{0}=人类体型的倍数文本（如 <c>0.85</c>），仅在可读到**非人类**种族的体型时输出。
+        /// </summary>
+        public static string XENOTYPE_SEG_BODY_SIZE => "RTCK.Tpl.XenotypeBodySize".Translate();
+
+        /// <summary>② 体型与普通人类相当（数值近似 1）时的固定文案。</summary>
+        public static string XENOTYPE_SEG_BODY_SIZE_HUMAN => "RTCK.Tpl.XenotypeBodySizeHuman".Translate();
+
+        /// <summary>
+        /// ③ 寿命：{0}=所属种族的平均寿命（年，整数），仅在可读到**非人类**种族的寿命时输出。
+        /// HAR / alien race 的寿命常与普通人类不同，据此补充生理差异。
+        /// </summary>
+        public static string XENOTYPE_SEG_LIFESPAN => "RTCK.Tpl.XenotypeLifespan".Translate();
+
+        /// <summary>④ 标志性基因：{0}=基因列表。</summary>
         public static string XENOTYPE_SEG_GENES => "RTCK.Tpl.XenotypeGenes".Translate();
 
-        /// <summary>② 无基因时的固定文案（基础异种人即此情况）。</summary>
+        /// <summary>④ 无基因时的固定文案（基础异种人即此情况）。</summary>
         public static string XENOTYPE_NO_GENES => "RTCK.Tpl.XenotypeNoGenes".Translate();
 
-        /// <summary>③ 出没派系：{0}=派系列表。</summary>
+        /// <summary>⑤ 出没派系：{0}=派系列表。</summary>
         public static string XENOTYPE_SEG_FACTIONS => "RTCK.Tpl.XenotypeFactions".Translate();
     }
 }

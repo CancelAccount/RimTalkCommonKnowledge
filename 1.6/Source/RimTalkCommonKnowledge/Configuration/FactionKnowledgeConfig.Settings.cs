@@ -249,7 +249,7 @@ namespace RimTalkCommonKnowledge
         /// 设置页滚动内容的总高度：本 mod 设置项较多，一屏放不下，故整体放入滚动视图。
         /// 数值按「控件行数 × 行高 + 分组标题」估算并留有余量；新增设置项时须同步调大。
         /// </summary>
-        public const float MOD_SETTINGS_CONTENT_HEIGHT = 1200f;
+        public const float MOD_SETTINGS_CONTENT_HEIGHT = 1600f;
 
         /// <summary>设置页滚动视图预留的滚动条宽度。</summary>
         public const float MOD_SETTINGS_SCROLLBAR_WIDTH = 20f;

@@ -23,6 +23,9 @@ namespace RimTalkCommonKnowledge
         /// <summary>导入模块：随包预设库导入与来源索引。</summary>
         public const string MODULE_IMPORT = "导入";
 
+        /// <summary>用户库模块：玩家常识库的读取、保存与跨存档同步。</summary>
+        public const string MODULE_USER_LIBRARY = "用户库";
+
         /// <summary>补丁模块：所有 Harmony 补丁的挂载与失效告警。</summary>
         public const string MODULE_PATCH = "补丁";
 
@@ -51,6 +54,33 @@ namespace RimTalkCommonKnowledge
             }
 
             return "<color=" + MODULE_PREFIX_COLOR + ">[" + module + "]</color>";
+        }
+
+        /// <summary>
+        /// 用主题色染色并加粗正文（游戏内日志窗口支持富文本渲染）。
+        /// 专供启动横幅这类一次性日志使用；不作用于包类型段（该段保持纯文本）。
+        /// 主题色取 mod 前缀的染色值（<see cref="FactionKnowledgeConfig.LOG_PREFIX_COLOR"/>），
+        /// 与前缀同色以保证横幅视觉统一。
+        /// </summary>
+        /// <param name="text">待染色加粗的文本。</param>
+        /// <returns>染色且加粗后的文本。</returns>
+        public static string Emphasize(string text)
+        {
+            return "<b><color=" + FactionKnowledgeConfig.LOG_PREFIX_COLOR + ">" + text + "</color></b>";
+        }
+
+        /// <summary>
+        /// 生成合并形态的启动前缀：mod 前缀与模块前缀并入同一个染色标签，
+        /// 形如 <c>[RimTalk常识+][核心]</c>（两段之间无空格、整段同色）。
+        /// 仅用于启动横幅；常规日志仍走两段式前缀（mod 前缀与模块前缀各带标签、以空格分隔）。
+        /// </summary>
+        /// <param name="module">模块名，须取本类的 <c>MODULE_*</c> 常量。</param>
+        /// <returns>合并染色前缀；<paramref name="module"/> 为空时退化为纯 mod 前缀染色。</returns>
+        public static string FormatMergedPrefix(string module)
+        {
+            string inner = FactionKnowledgeConfig.LOG_PREFIX
+                + (string.IsNullOrEmpty(module) ? string.Empty : "[" + module + "]");
+            return "<color=" + FactionKnowledgeConfig.LOG_PREFIX_COLOR + ">" + inner + "</color>";
         }
     }
 }

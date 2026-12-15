@@ -24,7 +24,11 @@
   <!-- 路径集中声明，业务代码与其余配置里不得再出现裸路径字面量 -->
   <PropertyGroup>
     <RimWorldDir>..\..\..\..\</RimWorldDir>
-    <ManagedDir>$(RimWorldDir)RimWorldWin64_Data\Managed\</ManagedDir>
+    <!-- 本机游戏已升级 1.7，原 RimWorldWin64_Data\Managed 随更新被删除。
+         改用冻结前留存的原版 1.6 引用程序集备份（游戏根下 Source_Decompiled\Refs\1.6\Managed）。
+         注意：不可改用游戏根目录的 Assembly-CSharp.dll / UnityStubs.dll——那是 1.7 的 net10 程序集，
+         net48 工程引用会报 CS1705。 -->
+    <ManagedDir>$(RimWorldDir)Source_Decompiled\Refs\1.6\Managed\</ManagedDir>
     <Workshop294100>$(RimWorldDir)..\..\workshop\content\294100\</Workshop294100>
     <RimTalkMemoryDir>$(Workshop294100)3608181242\1.6\Assemblies\</RimTalkMemoryDir>
     <!-- HarmonyMod 的 1.6 程序集目录；固定版本目录而非 Current——Current 随本机游戏大版本跳转，

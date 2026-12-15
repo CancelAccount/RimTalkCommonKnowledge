@@ -188,12 +188,13 @@ namespace RimTalkCommonKnowledge
         public static readonly float IMPORTER_CONTENT_AREA_HEIGHT =
             IMPORTER_CONTENT_LINES * Text.LineHeight + Text.CurTextAreaStyle.padding.vertical;
 
-        /// <summary>导入对话框初始高：边距 + 标题 + 文本区 + 工具行 + 去重行 + 统计行 + 按钮行。</summary>
+        /// <summary>导入对话框初始高：边距 + 标题 + 文本区 + 工具行 + 去重行 + 跨存档行 + 统计行 + 按钮行。</summary>
         public static readonly float IMPORTER_WINDOW_HEIGHT =
             EDITOR_WINDOW_MARGIN * 2f
             + MANAGER_HEADER_HEIGHT + EDITOR_GAP
             + IMPORTER_CONTENT_AREA_HEIGHT + EDITOR_GAP
             + EDITOR_FIELD_HEIGHT + EDITOR_GAP
+            + EDITOR_FIELD_HEIGHT
             + EDITOR_FIELD_HEIGHT
             + MANAGER_NAV_ROW_HEIGHT + EDITOR_GAP
             + EDITOR_FIELD_HEIGHT;

@@ -343,7 +343,7 @@ namespace RimTalkCommonKnowledge
                 return;
             }
 
-            Settlement playerHome = FindPlayerHomeSettlement();
+            Dictionary<PlanetLayer, PlanetTile> playerHomeTiles = CollectPlayerHomeTilesByLayer();
             List<Settlement> settlements = Find.WorldObjects.Settlements;
             int count = 0;
             float nearest = float.MaxValue;
@@ -355,11 +355,17 @@ namespace RimTalkCommonKnowledge
                     continue;
                 }
                 count++;
-                if (playerHome == null)
+
+                // 只对**同层**据点算距离：引擎 ApproxDistanceInTiles 只用 tileA 所在层计算、
+                // 不校验两层是否一致，跨层会拿另一层的地块 ID 去索引本层网格并触发越界报错
+                PlanetTile playerTile;
+                if (!settlement.Tile.Valid ||
+                    !playerHomeTiles.TryGetValue(settlement.Tile.Layer, out playerTile))
                 {
                     continue;
                 }
-                float distance = Find.WorldGrid.ApproxDistanceInTiles(playerHome.Tile, settlement.Tile);
+
+                float distance = Find.WorldGrid.ApproxDistanceInTiles(playerTile, settlement.Tile);
                 if (distance > 0f && distance < nearest)
                 {
                     nearest = distance;
@@ -535,27 +541,40 @@ namespace RimTalkCommonKnowledge
         }
 
         /// <summary>
-        /// 取玩家自己的第一处据点作为距离参照点。
-        /// 照抄引擎自身写法：遍历 <c>Find.WorldObjects.Settlements</c> 取 <c>Faction == Faction.OfPlayer</c> 的第一个。
+        /// 按星球层收集玩家自己的家园据点参照地块（<c>行星层 → 该层第一个我方据点地块</c>）。
+        /// 引擎的 <c>ApproxDistanceInTiles(tileA, tileB)</c> 只用 <c>tileA.Layer</c> 计算、**不校验两地块同层**：
+        /// 奥德赛多层星球（地表 / 轨道）下若玩家据点在一层、目标派系据点在另一层，
+        /// 会拿另一层的地块 ID 去索引本层网格并报
+        /// <c>Attempted to access a tile with ID ..., but it is out of range</c>。
+        /// 故按层分别取参照点，只对同层据点计算距离；某层没有我方据点时该层据点省略距离子句。
+        /// 取法沿用引擎口径：遍历 <c>Find.WorldObjects.Settlements</c>，取该层第一个 <c>Faction == Faction.OfPlayer</c> 的据点。
         /// </summary>
-        /// <returns>无玩家据点时返回 <c>null</c>。</returns>
-        private static Settlement FindPlayerHomeSettlement()
+        /// <returns>层 → 参照地块；无玩家据点时返回空字典。</returns>
+        private static Dictionary<PlanetLayer, PlanetTile> CollectPlayerHomeTilesByLayer()
         {
+            Dictionary<PlanetLayer, PlanetTile> result = new Dictionary<PlanetLayer, PlanetTile>();
             Faction playerFaction = Faction.OfPlayer;
             if (playerFaction == null)
             {
-                return null;
+                return result;
             }
+
             List<Settlement> settlements = Find.WorldObjects.Settlements;
             for (int i = 0; i < settlements.Count; i++)
             {
                 Settlement settlement = settlements[i];
-                if (settlement != null && settlement.Faction == playerFaction)
+                if (settlement == null || settlement.Faction != playerFaction || !settlement.Tile.Valid)
                 {
-                    return settlement;
+                    continue;
+                }
+
+                PlanetLayer layer = settlement.Tile.Layer;
+                if (layer != null && !result.ContainsKey(layer))
+                {
+                    result[layer] = settlement.Tile;
                 }
             }
-            return null;
+            return result;
         }
 
         /// <summary>

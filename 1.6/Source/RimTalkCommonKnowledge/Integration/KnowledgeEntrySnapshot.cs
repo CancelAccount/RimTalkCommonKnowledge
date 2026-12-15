@@ -27,5 +27,8 @@ namespace RimTalkCommonKnowledge
 
         /// <summary>是否允许匹配：链式联想时该条目可被文本命中（仍以「启用」为前提）。</summary>
         public bool CanBeMatched;
+
+        /// <summary>匹配模式（上游 <c>KeywordMatchMode</c> 的名称，如 <c>Any</c> / <c>All</c>），供用户库同步比对。</summary>
+        public string MatchMode;
     }
 }

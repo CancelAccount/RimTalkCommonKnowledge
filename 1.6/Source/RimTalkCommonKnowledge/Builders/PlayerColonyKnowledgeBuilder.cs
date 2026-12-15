@@ -43,7 +43,7 @@ namespace RimTalkCommonKnowledge
 
             AppendMechSection(builder, snapshot);
 
-            List<string> settlements = CollectSettlementNames();
+            List<string> settlements = CollectSettlementNames(gravships);
             builder.Append(settlements.Count == 0
                 ? FactionKnowledgeConfig.PLAYER_SEG_SETTLEMENTS_NONE
                 : string.Format(
@@ -357,9 +357,13 @@ namespace RimTalkCommonKnowledge
 
         /// <summary>
         /// 本殖民地据点的名称：遍历玩家地图取 <c>IsPlayerHome</c> 者。
-        /// 排除飞船着陆生成的地图——那种地图的名字由飞船名派生，会与「逆重飞船」段重复。
+        /// 排除「飞船着陆点」地图——其名字由飞船名派生（<c>GravshipLandingSite</c> 文案），会与「逆重飞船」段重复。
+        /// ⚠ 不能只按 <c>wasSpawnedViaGravShipLanding</c> 一刀切排除：奥德赛下着陆到轨道层空地时，
+        ///   引擎会在地图生成后自动调用 <c>GravshipUtility.SettleTile</c> 建镇（名字由 SettlementNameGenerator 生成），
+        ///   但该标记仍为 true——若一并排除，玩家在轨道上的唯一据点就会从据点段里消失。
+        ///   故仅当名字仍等于「某艘我方飞船名 + 着陆点模板」时才排除。
         /// </summary>
-        private static List<string> CollectSettlementNames()
+        private static List<string> CollectSettlementNames(List<PlayerGravship> gravships)
         {
             List<string> result = new List<string>();
             List<Map> maps = Find.Maps;
@@ -371,7 +375,7 @@ namespace RimTalkCommonKnowledge
             for (int i = 0; i < maps.Count; i++)
             {
                 Map map = maps[i];
-                if (map == null || !map.IsPlayerHome || map.wasSpawnedViaGravShipLanding)
+                if (map == null || !map.IsPlayerHome)
                 {
                     continue;
                 }
@@ -381,12 +385,48 @@ namespace RimTalkCommonKnowledge
                     continue;
                 }
                 string label = parent.LabelCap;
-                if (!string.IsNullOrEmpty(label) && !result.Contains(label))
+                if (string.IsNullOrEmpty(label))
+                {
+                    continue;
+                }
+                if (map.wasSpawnedViaGravShipLanding && IsGravshipLandingSiteName(label, gravships))
+                {
+                    continue;
+                }
+                if (!result.Contains(label))
                 {
                     result.Add(label);
                 }
             }
             return result;
+        }
+
+        /// <summary>
+        /// 判断据点名是否是飞船着陆点模板（引擎 <c>GravshipUtility.ArriveNewMap</c> 的
+        /// <c>"GravshipLandingSite".Translate(gravship.Label).CapitalizeFirst()</c>）生成的派生名。
+        /// 用同一模板 + 当前飞船名拼出期望文本做精确比对，避免自行解析前缀、也避免受语言影响。
+        /// </summary>
+        private static bool IsGravshipLandingSiteName(string label, List<PlayerGravship> gravships)
+        {
+            if (gravships == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < gravships.Count; i++)
+            {
+                string shipName = gravships[i].Name;
+                if (string.IsNullOrEmpty(shipName))
+                {
+                    continue;
+                }
+                string landingSiteName = "GravshipLandingSite".Translate(shipName).CapitalizeFirst();
+                if (string.Equals(label, landingSiteName, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>

@@ -171,9 +171,16 @@ namespace RimTalkCommonKnowledge
                 return;
             }
 
+            // 玩家常识库（FR-23 / D72~D79）先于内置库：同键用户条目优先，
+            // 内置库随后跳过的 retired 键也能看到用户库的淘汰记录。
+            UserKnowledgeImporter.Run();
+
             // 预设库导入（FR-6 / D44）走在前：D43 的「定义原文让位」查重依赖社区条目已入库，
             // 否则本 mod 会先写全、随后社区条目才到，导致让位口径首次不生效。
-            KnowledgeBaseImporter.Run();
+            HashSet<string> retiredKeys = FactionInfoSettings.EnableUserKnowledge
+                ? UserKnowledgeStore.RetiredKeysSnapshot
+                : null;
+            KnowledgeBaseImporter.Run(retiredKeys);
 
             int factionWritten = SyncFactionKnowledge(isPeriodic: false);
             int xenotypeWritten = SyncXenotypeKnowledge();
@@ -625,12 +632,13 @@ namespace RimTalkCommonKnowledge
         }
 
         /// <summary>
-        /// 同步异种人常识：缺失才补，不做定时刷新。
+        /// 同步异种人常识：条目缺失则写入；已存在但内容不同（模板升级 / 出没派系变化）则重写；
+        /// 条目已锁定时跳过。不做定时刷新——本方法仅在开档与读档时执行一次。
         /// 未启用 Biotech DLC 时整体跳过且不报错；
         /// 与派系同步互相独立：本方法自带外层 try/catch，自身失败不影响已完成的派系注入。
         /// </summary>
         /// <returns>本次实际写入的条数（未启用 Biotech 时为 0），供调用方汇总合计。</returns>
-        private static int SyncXenotypeKnowledge()
+        private int SyncXenotypeKnowledge()
         {
             if (!FactionInfoSettings.IncludeXenotypes)
             {
@@ -651,6 +659,7 @@ namespace RimTalkCommonKnowledge
             int candidates = 0;
             int written = 0;
             int skippedExisting = 0;
+            int skippedLocked = 0;
             int skippedEmpty = 0;
 
             try
@@ -659,6 +668,9 @@ namespace RimTalkCommonKnowledge
                 List<Faction> targets = FactionKnowledgeBuilder.CollectTargets();
                 Dictionary<XenotypeDef, List<string>> factionNamesByXenotype =
                     BuildXenotypeFactionIndex(targets);
+                // 异种人 → 非人类种族（供体型段）：无法唯一确定时该项缺席，整段跳过
+                Dictionary<XenotypeDef, ThingDef> raceByXenotype =
+                    XenotypeKnowledgeBuilder.BuildXenotypeRaceIndex(targets);
                 List<XenotypeDef> xenotypes =
                     XenotypeKnowledgeBuilder.CollectEntryXenotypesFromAll(targets);
                 candidates = xenotypes.Count;
@@ -674,6 +686,12 @@ namespace RimTalkCommonKnowledge
                             factionNames = new List<string>();
                         }
 
+                        ThingDef race;
+                        if (!raceByXenotype.TryGetValue(xenotype, out race))
+                        {
+                            race = null;
+                        }
+
                         // 定义原文让位（D43②，D57 起关闭）：仅在开关开启时查重，键取异种人 LabelCap
                         bool suppressDescription =
                             FactionKnowledgeConfig.ENABLE_DEF_DESCRIPTION_DEFERRAL
@@ -682,7 +700,7 @@ namespace RimTalkCommonKnowledge
                         string tag;
                         string content;
                         if (!XenotypeKnowledgeBuilder.TryBuild(
-                            xenotype, factionNames, suppressDescription, out tag, out content))
+                            xenotype, race, factionNames, suppressDescription, out tag, out content))
                         {
                             skippedEmpty++;
                             KnowledgeLog.Detail(
@@ -691,16 +709,35 @@ namespace RimTalkCommonKnowledge
                             continue;
                         }
 
-                        // 前缀传全语言变体：切换游戏语言后，旧语言注入的异种人条目仍须被识别为「已存在」
+                        // 前缀传全语言变体：切换游戏语言后，旧语言注入的异种人条目仍须被识别
+                        string existingContent;
                         List<string> managedIds = RimTalkMemoryBridge.FindManagedIds(
-                            tag, FactionKnowledgeConfig.XENOTYPE_CONTENT_PREFIX_VARIANTS);
-                        if (managedIds.Count > 0)
+                            tag, FactionKnowledgeConfig.XENOTYPE_CONTENT_PREFIX_VARIANTS, out existingContent);
+
+                        // 锁定条目交给玩家手动维护，不刷新也不重写
+                        if (managedIds.Count > 0 && HasLockedEntry(managedIds))
+                        {
+                            skippedLocked++;
+                            KnowledgeLog.Detail(
+                                KnowledgeLogConfig.MODULE_INJECTION,
+                                "跳过（条目已锁定）：" + tag);
+                            continue;
+                        }
+
+                        if (managedIds.Count > 0 &&
+                            string.Equals(existingContent, content, StringComparison.Ordinal))
                         {
                             skippedExisting++;
                             KnowledgeLog.Detail(
                                 KnowledgeLogConfig.MODULE_INJECTION,
                                 "跳过（已存在）：" + tag);
                             continue;
+                        }
+
+                        // 内容有变（如模板升级 / 出没派系变化）或条目缺失：先整体清除再重写，避免残留多条
+                        for (int j = 0; j < managedIds.Count; j++)
+                        {
+                            RimTalkMemoryBridge.Remove(managedIds[j]);
                         }
 
                         // 重要度分档（D43）：异种人归入「其它」档，对齐社区「派系本体」档
@@ -718,7 +755,7 @@ namespace RimTalkCommonKnowledge
                         written++;
                         KnowledgeLog.Detail(
                             KnowledgeLogConfig.MODULE_INJECTION,
-                            "已写入：" + content);
+                            (managedIds.Count > 0 ? "已刷新：" : "已写入：") + content);
                     }
                     catch (Exception exception)
                     {
@@ -738,8 +775,9 @@ namespace RimTalkCommonKnowledge
             KnowledgeLog.Summary(
                 KnowledgeLogConfig.MODULE_INJECTION,
                 "异种人常识：候选 " + candidates + " 个，" +
-                "写入 " + written + " 条，" +
-                "跳过 " + skippedExisting + " 条（已存在），" +
+                "写入 " + written + " 条（含刷新），" +
+                "跳过 " + skippedExisting + " 条（内容一致），" +
+                "跳过 " + skippedLocked + " 条（条目已锁定），" +
                 "忽略 " + skippedEmpty + " 个。");
             return written;
         }

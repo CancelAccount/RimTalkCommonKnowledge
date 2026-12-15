@@ -43,12 +43,14 @@ $AssemblyName   = 'RimTalkCommonKnowledge'              # 编译产物 dll 名�
 # 脚本对其分别编译并把 dll 放入包内 <版本>\Assemblies（LoadFolders.xml 按运行版本择一加载）。
 # 1.6=Unity/Mono(net48)；1.7=Waylith/CoreCLR(net10.0)
 $GameVersionDirs = @('1.6', '1.7')
+# 读不了 1.7 Assets.zip 的旧版本目录（1.6 及更早）。与 $GameVersionDirs 混合时提示禁勾
+# Don't upload source textures；只含旧版本时提示两项都不勾；只支持 1.7 及以后时置为 @()。
+$LegacyVersionDirs = @('1.6')
 # 本次从源码重新编译的版本（要求本机装有对应版本的游戏引用程序集）。
 # 未列入的版本视为「冻结成熟版」：不编译，直接使用仓库内已入库的
 # <版本>\Assemblies 与 <版本>\AssembliesDebug 现存 dll（下方会打印时间戳供发布前肉眼核对）。
-# 1.6 于 1.7 发布后冻结：本机游戏升级 1.7 后旧 Managed 目录被删除，net48 工程无法引用
-# 1.7 的 net10 程序集（CS1705）；将来恢复 1.6 编译环境后（Steam beta 切回 1.6，
-# 或建库内引用程序集目录），把 '1.6' 加回本数组即可恢复双版本编译。
+# 1.6 继续支持、继续进包，但自 1.7 转正式版后不再从源码重建；将来恢复 1.6 编译环境后
+# 把 '1.6' 加进本数组即可恢复双版本编译。
 $BuildVersionDirs = @('1.7')
 $RequiredDirs   = @('About', 'KnowledgeBase', 'Languages')  # 发布包必需目录（缺失即报错）
 $IncludeDirs    = @('About', 'KnowledgeBase', 'Languages')  # 进入发布包的目录白名单；KnowledgeBase=常识库数据（按 modid 注入的资产，必须随包）；Languages=三语 Keyed 翻译（D69，缺了游戏内只显示键名）
@@ -344,6 +346,18 @@ Write-Step "打包完成"
 Write-Host "  Release 包：$releaseZip"
 Write-Host "  Debug   包：$debugZip"
 Write-Host "  组装目录  ：$StageDir"
+
+# 1.7 工坊上传口径提示：bake 只能由游戏内上传器执行，脚本仅说明该勾哪两项
+$legacyHits = @($GameVersionDirs | Where-Object { $LegacyVersionDirs -contains $_ })
+$modernHits = @($GameVersionDirs | Where-Object { $LegacyVersionDirs -notcontains $_ })
+if ($legacyHits.Count -gt 0 -and $modernHits.Count -gt 0) {
+    Write-Host "  工坊勾选  ：本 mod 含 $($legacyHits -join '/')，上传时【不要】勾 Don't upload source textures" -ForegroundColor Yellow
+} elseif ($legacyHits.Count -gt 0) {
+    Write-Host "  工坊勾选  ：本 mod 只支持 $($legacyHits -join '/')，两项都【不要】勾（Assets.zip 只有 1.7 能读）" -ForegroundColor Yellow
+} else {
+    Write-Host "  工坊勾选  ：可按 1.7-only 处理，勾 Build asset pack + Don't upload source textures" -ForegroundColor Yellow
+}
+Write-Host "  （bake 出的 Assets.zip 落在开发目录，已由 .gitignore 忽略，勿手工放进 dist/）" -ForegroundColor DarkGray
 
 if ($CreateRelease) {
     if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {

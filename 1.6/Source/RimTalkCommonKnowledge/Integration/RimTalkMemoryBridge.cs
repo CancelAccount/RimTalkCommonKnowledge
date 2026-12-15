@@ -278,6 +278,179 @@ namespace RimTalkCommonKnowledge
         }
 
         /// <summary>
+        /// 内容是否由本 mod 注入（公开入口，供用户库导入 / 回收时跳过注入条目）。
+        /// </summary>
+        /// <param name="content">待判定正文。</param>
+        public static bool IsOwnInjectedContent(string content)
+        {
+            return IsOwnContent(content);
+        }
+
+        /// <summary>
+        /// 按「标签 + 内容」精确定位条目 id。
+        /// 上游 <c>FindKnowledge</c> 是 tag 子串匹配，故此处必须再做一次全等判定。
+        /// </summary>
+        /// <param name="tag">标签。</param>
+        /// <param name="content">正文。</param>
+        /// <returns>找到返回条目 id；库不可用 / 未命中返回 <c>null</c>。</returns>
+        public static string FindIdByKey(string tag, string content)
+        {
+            if (!IsLibraryAvailable || string.IsNullOrEmpty(tag))
+            {
+                return null;
+            }
+
+            List<CommonKnowledgeEntry> found = CommonKnowledgeAPI.FindKnowledge(tag);
+            if (found == null)
+            {
+                return null;
+            }
+
+            for (int i = 0; i < found.Count; i++)
+            {
+                CommonKnowledgeEntry entry = found[i];
+                if (entry == null || string.IsNullOrEmpty(entry.id))
+                {
+                    continue;
+                }
+                if (string.Equals(entry.tag, tag, StringComparison.Ordinal)
+                    && string.Equals(entry.content, content, StringComparison.Ordinal))
+                {
+                    return entry.id;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 按「标签 + 内容」键删除库内条目；默认跳过本 mod 注入条目。
+        /// 供用户库 retired 回收使用（D73）。
+        /// </summary>
+        /// <param name="key">由 <see cref="MakeTagContentKey"/> 生成的键。</param>
+        /// <returns>实际删除条数。</returns>
+        public static int RemoveByKey(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return 0;
+            }
+            HashSet<string> keys = new HashSet<string>(StringComparer.Ordinal);
+            keys.Add(key);
+            return RemoveByKeys(keys);
+        }
+
+        /// <summary>
+        /// 按一组「标签 + 内容」键批量删除库内条目；一次遍历，跳过本 mod 注入条目。
+        /// </summary>
+        /// <param name="keys">由 <see cref="MakeTagContentKey"/> 生成的键集合。</param>
+        /// <returns>实际删除条数。</returns>
+        public static int RemoveByKeys(HashSet<string> keys)
+        {
+            if (!IsLibraryAvailable || keys == null || keys.Count == 0)
+            {
+                return 0;
+            }
+
+            List<CommonKnowledgeEntry> all = CommonKnowledgeAPI.GetAllKnowledge();
+            if (all == null)
+            {
+                return 0;
+            }
+
+            List<string> ids = new List<string>();
+            for (int i = 0; i < all.Count; i++)
+            {
+                CommonKnowledgeEntry entry = all[i];
+                if (entry == null || string.IsNullOrEmpty(entry.id))
+                {
+                    continue;
+                }
+                if (IsOwnContent(entry.content))
+                {
+                    continue;
+                }
+                if (!keys.Contains(MakeTagContentKey(entry.tag, entry.content)))
+                {
+                    continue;
+                }
+                ids.Add(entry.id);
+            }
+
+            int removed = 0;
+            for (int i = 0; i < ids.Count; i++)
+            {
+                if (CommonKnowledgeAPI.RemoveKnowledge(ids[i]))
+                {
+                    removed++;
+                }
+            }
+            return removed;
+        }
+
+        /// <summary>
+        /// 只同步条目的元数据（重要度 / 匹配模式 / 启用态 / 两个扩展位），不改标签与正文。
+        /// 供用户库读档同步使用，避免无谓的正文重写与标签缓存失效。
+        /// </summary>
+        /// <param name="id">条目 id。</param>
+        /// <param name="importance">重要度（上游内部钳制 0~1）。</param>
+        /// <param name="matchMode">匹配模式名称（Any / All）；为空或无法解析时保持原值。</param>
+        /// <param name="isEnabled">是否启用。</param>
+        /// <param name="canBeExtracted">是否允许提取。</param>
+        /// <param name="canBeMatched">是否允许匹配。</param>
+        /// <returns>重要度与启用态均写入成功返回 <c>true</c>。</returns>
+        public static bool UpdateMeta(
+            string id, float importance, string matchMode, bool isEnabled,
+            bool canBeExtracted, bool canBeMatched)
+        {
+            if (!IsLibraryAvailable || string.IsNullOrEmpty(id))
+            {
+                return false;
+            }
+
+            CommonKnowledgeEntry entry = CommonKnowledgeAPI.FindKnowledgeById(id);
+            if (entry == null)
+            {
+                return false;
+            }
+            if (!CommonKnowledgeAPI.UpdateKnowledgeImportance(id, importance))
+            {
+                return false;
+            }
+            if (!CommonKnowledgeAPI.SetKnowledgeEnabled(id, isEnabled))
+            {
+                return false;
+            }
+
+            KeywordMatchMode parsedMode;
+            if (!string.IsNullOrEmpty(matchMode)
+                && Enum.TryParse<KeywordMatchMode>(matchMode, true, out parsedMode))
+            {
+                // matchMode 为 public 字段，匹配时直接读取，无需失效标签缓存。
+                entry.matchMode = parsedMode;
+            }
+
+            ExtendedKnowledgeEntry.SetCanBeExtracted(entry, canBeExtracted);
+            ExtendedKnowledgeEntry.SetCanBeMatched(entry, canBeMatched);
+            return true;
+        }
+
+        /// <summary>
+        /// 取上游条目的标准导出单行（五段，不含启用位）。
+        /// 调用方按需用 <see cref="UserKnowledgeStore.ComposeLine"/> 补第 6 段。
+        /// </summary>
+        /// <param name="id">条目 id。</param>
+        /// <returns>单行文本；条目不存在返回 <c>null</c>。</returns>
+        public static string GetEntryLine(string id)
+        {
+            if (!IsLibraryAvailable || string.IsNullOrEmpty(id))
+            {
+                return null;
+            }
+            CommonKnowledgeEntry entry = CommonKnowledgeAPI.FindKnowledgeById(id);
+            return entry == null ? null : entry.FormatForExport();
+        }
+
+        /// <summary>
         /// 内容是否以给定前缀数组中的**任一变体**开头（Ordinal 比较）。
         /// 供查库与界面分类共用：内容前缀随游戏语言翻译，库内可能同时存在多种语言写下的条目，
         /// 一律按变体数组匹配，不能只比当前语言。
@@ -519,7 +692,8 @@ namespace RimTalkCommonKnowledge
                     Importance = entry.importance,
                     IsEnabled = entry.isEnabled,
                     CanBeExtracted = ExtendedKnowledgeEntry.CanBeExtracted(entry),
-                    CanBeMatched = ExtendedKnowledgeEntry.CanBeMatched(entry)
+                    CanBeMatched = ExtendedKnowledgeEntry.CanBeMatched(entry),
+                    MatchMode = entry.matchMode.ToString()
                 });
             }
             return result;

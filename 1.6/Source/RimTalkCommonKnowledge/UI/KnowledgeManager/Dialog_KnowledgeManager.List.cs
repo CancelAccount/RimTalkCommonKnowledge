@@ -143,7 +143,22 @@ namespace RimTalkCommonKnowledge
                     for (int i = 0; i < allEntries.Count; i++)
                     {
                         KnowledgeEntrySnapshot entry = allEntries[i];
-                        if (!IsOwnEntry(entry) && !IsPresetEntry(entry) && MatchesSearch(entry))
+                        // 父行显示全部玩家自建条目：用户库条目即使与预设库同键也算玩家自建；
+                        // 「跨存档」子行再进一步过滤。
+                        if ((IsUserLibraryEntry(entry)
+                                || (!IsOwnEntry(entry) && !IsPresetEntry(entry)))
+                            && MatchesSearch(entry))
+                        {
+                            result.Add(entry);
+                        }
+                    }
+                    break;
+
+                case NavMode.UserLibrary:
+                    for (int i = 0; i < allEntries.Count; i++)
+                    {
+                        KnowledgeEntrySnapshot entry = allEntries[i];
+                        if (IsUserLibraryEntry(entry) && MatchesSearch(entry))
                         {
                             result.Add(entry);
                         }
@@ -225,7 +240,9 @@ namespace RimTalkCommonKnowledge
                         }
                         for (int m = 0; m < bucket.Count; m++)
                         {
-                            if (!string.IsNullOrEmpty(bucket[m].Id))
+                            // 同键若是用户库条目，归「跨存档」而不是预设来源。
+                            if (!string.IsNullOrEmpty(bucket[m].Id)
+                                && !IsUserLibraryEntry(bucket[m]))
                             {
                                 ids.Add(bucket[m].Id);
                             }
@@ -489,6 +506,10 @@ namespace RimTalkCommonKnowledge
                 + FactionKnowledgeConfig.MANAGER_ROW_SOURCE_SEPARATOR
                 + BuildSourceText(entry);
 
+            if (IsUserLibraryEntry(entry))
+            {
+                line += FactionKnowledgeConfig.MANAGER_CROSS_SAVE_SUFFIX;
+            }
             if (RimTalkMemoryBridge.IsLocked(entry.Id))
             {
                 line += FactionKnowledgeConfig.MANAGER_LOCKED_SUFFIX;
@@ -500,6 +521,12 @@ namespace RimTalkCommonKnowledge
         /// <param name="entry">条目快照。</param>
         private static string BuildSourceText(KnowledgeEntrySnapshot entry)
         {
+            // 用户库优先于预设库：同键同时存在于两者时，界面上归「玩家自建」。
+            if (IsUserLibraryEntry(entry))
+            {
+                return FactionKnowledgeConfig.MANAGER_NAV_USER;
+            }
+
             if (IsOwnEntry(entry))
             {
                 return FactionKnowledgeConfig.MANAGER_NAV_OWN;

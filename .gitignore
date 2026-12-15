@@ -12,6 +12,9 @@
 # ===== 发布流水线产物 =====
 # Tools/Build-Release.ps1 的输出（stage 组装目录 + 两个 zip），一律不入库
 dist/
+# 1.7 游戏内上传器 bake 出的资产包（落在各 load folder 根目录），属构建产物，不入库
+Assets.zip
+Assets.zip.*
 
 # 调试符号：不入库
 # 注意：1.6/Assemblies/ 与 1.7/Assemblies/ 下的 mod dll 是刻意入库的（clone 即可玩，不依赖任何外部构建）；
