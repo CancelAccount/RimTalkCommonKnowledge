@@ -1,0 +1,128 @@
+reason	file	line_before	tag	importance	category	note	original_line
+E	Kiiro Race.txt	4	绮罗勇者	0.5	角色	删除	[绮罗勇者|0.5|Any|False|True]·[角色] “……就在此时，勇者及时赶到，挥舞着利剑将那些海盗全部打跑，村庄中的大家也都得救了。勇者带领大家开垦荒地，重建家园，筑起高高的围墙，大家就再也不怕坏蛋，过上幸福快乐的日子啦——。” “妈妈，勇者后来怎么样啦？” “故事到这里就结束啦。时候不早了，快些休息吧——做个好梦哦。” 故事并未结束。她再次踏上属于自己的拯救之路，为族群的未来求索。 勇者讲述的故事如同她所踏上的冒险之旅般充满未知。你无法得知前路将遭遇的是艰苦的挑战或是天降的馅饼，属于你的冒险将由此展开。此外，绮罗族的相关事件将会额外触发。
+A	Kiiro Race.txt	34	绮罗 渔民	0.6	角色背景	删除	[绮罗 渔民|0.6|Any|False|True]·[角色背景] 其人居住在河流附近，以渔猎为生。多年的垂钓经验让其人知道哪里有深潭，哪里有浅滩，甚至鱼会在什么季节聚集在哪里。
+A	Kiiro Race.txt	53	绮罗 猎户	0.7	角色背景	删除	[绮罗 猎户|0.7|Any|False|True]·[角色背景] 其人依靠打猎为生：她在附近的森林里放了一些捕兽夹和捕鸟笼，寄希望于它们能够抓住一些倒霉的猎物；而自己只需要隔三岔五去检查一次就行。其人总是担心自己的陷阱会不会误伤到人，不过好在这样的事情并没有发生过。
+A	Kiiro Race.txt	74	绮罗 伤兵	0.6	角色背景	删除	[绮罗 伤兵|0.6|Any|False|True]·[角色背景] 其人是全村唯一拥有霰弹枪的猎人，这也总是引得村里同为猎户的绮罗们羡慕不已。每当有人对她的猎枪发出赞叹时，其人总是报以豪爽的大笑，任谁也听得出其中的得意与自豪。 其人来到这个村庄有些年头了，虽然战争带给她的伤疤使她行动不再像以前那样灵巧，但其人还是隔三岔五地进山打猎，因为她总能在瞄准和扣动扳机时找回当年在游击队的感觉。如果有一天族群的生存再次需要她，其人会带上她的猎枪义无反顾地站在族人身前。
+A	Kiiro Race.txt	76	绮罗 伤兵	0.6	角色背景	删除	[绮罗 伤兵|0.6|Any|False|True]·[角色背景] 其人曾经是游击队的一员，扛过枪，对抗过入侵者，连年的游击作战为其人积累了丰富的战斗经验。在一次野外遭遇战中其人为了补充队伍的弹药而冒险在撤退时分神去捡阵亡敌人的枪支，不幸被追赶上来的敌人击中了。虽然其人急中生智滚入了一旁的灌木丛逃过了搜查，但还是落下了残疾。不再适合战斗的其人也因此退出了游击队，回到了生养她的小镇。
+A	Kiiro Race.txt	89	绮罗 战乱幸存者	0.6	角色背景	删除	[绮罗 战乱幸存者|0.6|Any|False|True]·[角色背景] 其人经历过一场不幸的战乱：她所在的村落遭到了野蛮的袭击并最终失陷了。不过其人是幸运的，她侥幸地从这场劫难中生还了。在勉强平复好悲伤的心情之后，其人收集了村落里仅剩的物资，踏上了漫漫流浪之旅。
+A	Kiiro Race.txt	100	绮罗 面包师	0.5	角色背景	删除	[绮罗 面包师|0.5|Any|False|True]·[角色背景] 其人深受孩子们的欢迎，因为她能够制作出色泽金黄、松软香甜的面包。其人最近的愿望是换一台用电的烤箱。
+E	Kiiro Race.txt	126	远程闪避几率	0.4	属性	删除	[远程闪避几率|0.4|Any|False|True]·[属性] 闪避子弹或箭矢等远程攻击的几率。
+D	Kiiro Race.txt	127	旧伤	0.3	特性	删除	[旧伤|0.3|Any|False|False]·[特性] 其人的身体曾经受到过严重的创伤，这对身体的损坏已经达到了无法完全治愈的地步。
+D	Kiiro Race.txt	129	抵抗力	0.2	特性	删除	[抵抗力|0.2|Any|False|True]·[特性] 其人先天拥有对毒物的抵抗能力。
+C	Kiiro Race.txt	134	魅影斗篷	0.2	状态	删除	[魅影斗篷|0.2|Any|False|True]·[状态] 魅影斗篷提供了阻燃的特性。
+C	Kiiro Race.txt	135	摄入猫薄荷	0.2	状态	删除	[摄入猫薄荷|0.2|Any|False|True]·[状态] 猫薄荷使绮罗心情愉悦。
+C	Kiiro Race.txt	147	绮罗锄头	0.5	武器	删除	[绮罗锄头|0.5|Any|False|True]·[武器] 一把用于翻土的锄头，拿着它耕地事半功倍。
+C	Kiiro Race.txt	149	绮罗鹤嘴锄	0.5	武器	删除	[绮罗鹤嘴锄|0.5|Any|False|True]·[武器] 用来开采矿物的鹤嘴锄，能够轻易凿开石块。
+C	Kiiro Race.txt	152	绮罗木工锤	0.5	武器	删除	[绮罗木工锤|0.5|Any|False|True]·[武器] 一把小锤子，对于建造建筑有一定帮助。
+C	Kiiro Race.txt	155	绮罗菜刀	0.4	武器	删除	[绮罗菜刀|0.4|Any|False|True]·[武器] 一把菜刀，用来剁肉切菜非常合适。
+C	Kiiro Race.txt	156	绮罗伐木斧	0.4	武器	删除	[绮罗伐木斧|0.4|Any|False|True]·[武器] 一把轻巧的斧子，非常趁手。
+C	Kiiro Race.txt	175	绮罗原型重机枪弹箱	0.2	弹药与投射物	删除	[绮罗原型重机枪弹箱|0.2|Any|False|True]·[弹药与投射物] 一箱重机枪子弹，共400发。
+C	Kiiro Race.txt	180	绮罗穿云弩机	0.5	防御工事	删除	[绮罗穿云弩机|0.5|Any|False|True]·[防御工事] 穿云弩的核心部分，能够缓慢地自动上弦击发。
+C	Kiiro Race.txt	181	绮罗飞星弩机	0.5	防御工事	删除	[绮罗飞星弩机|0.5|Any|False|True]·[防御工事] 飞星弩的核心部分，能够缓慢地自动上弦击发。
+C	Kiiro Race.txt	185	绮罗EMP发射器	0.4	防御工事	删除	[绮罗EMP发射器|0.4|Any|False|True]·[防御工事] 自动EMP发射器的主体部分。
+C	Kiiro Race.txt	186	绮罗榴弹投射器	0.4	防御工事	删除	[绮罗榴弹投射器|0.4|Any|False|True]·[防御工事] 自动榴弹发射器的主体部分。
+C	Kiiro Race.txt	187	绮罗烟雾弹发射器	0.4	防御工事	删除	[绮罗烟雾弹发射器|0.4|All|False|True]·[防御工事] 自动烟雾弹发射器的主体部分。
+C	Kiiro Race.txt	190	绮罗柴燃锻造台	0.5	建筑与设施	删除	[绮罗柴燃锻造台|0.5|Any|False|True]·[建筑与设施] 一个石炉和一张锻造桌，用来加工各种金属制品。需要燃料。
+C	Kiiro Race.txt	191	绮罗电力锻造台	0.5	建筑与设施	删除	[绮罗电力锻造台|0.5|Any|False|True]·[建筑与设施] 一个石炉和一张锻造桌，用来加工各种金属制品。需要电力。
+C	Kiiro Race.txt	192	绮罗机工台	0.5	建筑与设施	删除	[绮罗机工台|0.5|Any|False|True]·[建筑与设施] 用来组装绮罗机械产物的工作台，需要电力。
+C	Kiiro Race.txt	193	绮罗手摇裁缝台	0.5	建筑与设施	删除	[绮罗手摇裁缝台|0.5|Any|False|True]·[建筑与设施] 一个古典的裁缝桌，上面放着一台连接了脚踏板的缝纫机。
+C	Kiiro Race.txt	194	绮罗造纸台	0.5	建筑与设施	删除	[绮罗造纸台|0.5|Any|False|True]·[建筑与设施] 用来制造绮罗宣纸的工作台，使用了相当传统的工艺。
+C	Kiiro Race.txt	201	绮罗简易皮甲	0.3	装备	删除	[绮罗简易皮甲|0.3|Any|False|True]·[装备] 一小块用皮革制成的护甲，防御能力有限。
+C	Kiiro Race.txt	206	绮罗气密头盔	0.2	装备	删除	[绮罗气密头盔|0.2|Any|False|True]·[装备] 气密性良好的头盔，特殊的面罩也能减少紫外线穿透。
+C	Kiiro Race.txt	207	绮罗战术携行具	0.2	装备	删除	[绮罗战术携行具|0.2|Any|False|True]·[装备] 配备了战斗道具和防弹插板的防具。
+C	Kiiro Race.txt	210	绮罗护目镜	0.3	装备	删除	[绮罗护目镜|0.3|Any|False|True]·[装备] 能够保护眼睛的防具，戴上后视野会受到一点限制。
+C	Kiiro Race.txt	224	绮罗防毒面具	0.4	装备	删除	[绮罗防毒面具|0.4|Any|False|True]·[装备] 一款严密贴合面部的、内置了空气过滤装置的面具，防止佩戴它的绮罗吸入有毒气体的同时也防止了其眼睛受到灼伤。
+C	Kiiro Race.txt	225	绮罗毛绒兜帽	0.3	服饰	删除	[绮罗毛绒兜帽|0.3|Any|False|True]·[服饰] 能够包裹整个头部的兜帽，厚实的布料和绒毛能够帮助绮罗度过整个寒冷的冬天。
+B	Kiiro Race.txt	226	补给队制服帽	0.3	服饰	同模板合并 → [补给队制服帽，补给队制服裙	[补给队制服帽|0.3|Any|False|True]·[服饰] 好像是哪个精灵村的后勤医疗队制式帽子。
+B	Kiiro Race.txt	227	补给队制服裙	0.3	服饰	同模板合并 → [补给队制服帽，补给队制服裙	[补给队制服裙|0.3|Any|False|True]·[服饰] 好像是哪个精灵村的后勤医疗队制式裙子。
+C	Kiiro Race.txt	228	粗制遮羞布	0.3	服饰	删除	[粗制遮羞布|0.3|Any|False|True]·[服饰] 几根布条和几块布片，勉强遮住了隐私部位。
+C	Kiiro Race.txt	229	厚重法官大衣	0.3	服饰	删除	[厚重法官大衣|0.3|Any|False|True]·[服饰] 一位正直又善良的法官曾穿过的衣服。
+C	Kiiro Race.txt	230	绮罗白工作服	0.3	服饰	删除	[绮罗白工作服|0.3|Any|False|True]·[服饰] 洁净的白色大褂，医务人员和研究员的最爱。
+C	Kiiro Race.txt	231	绮罗黑色口罩	0.3	服饰	删除	[绮罗黑色口罩|0.3|Any|False|True]·[服饰] 遮住口鼻的深色口罩，能够一定程度上过滤空气中的污染。
+C	Kiiro Race.txt	232	绮罗黑色圆顶礼帽	0.3	服饰	删除	[绮罗黑色圆顶礼帽|0.3|Any|False|True]·[服饰] 一顶黑色的圆顶礼帽，非常适合社交场合。
+C	Kiiro Race.txt	233	绮罗军礼服	0.3	服饰	删除	[绮罗军礼服|0.3|Any|False|True]·[服饰] 做工精致的军官服，在考虑了美观的同时也具备一定的防护能力。
+C	Kiiro Race.txt	234	绮罗可爱连帽衫	0.3	服饰	删除	[绮罗可爱连帽衫|0.3|Any|False|True]·[服饰] 印有猫爪图案的连帽衫，穿上应该会很舒适。
+C	Kiiro Race.txt	235	绮罗宽边礼帽	0.3	服饰	删除	[绮罗宽边礼帽|0.3|Any|False|True]·[服饰] 有着宽大帽檐的礼帽，非常适合社交场合。
+C	Kiiro Race.txt	236	绮罗浪客斗笠	0.3	服饰	删除	[绮罗浪客斗笠|0.3|Any|False|True]·[服饰] 侠客们偏爱的斗笠，遮风挡雨的同时提供一定的防御能力。
+C	Kiiro Race.txt	238	绮罗猫猫斜挎包	0.3	服饰	删除	[绮罗猫猫斜挎包|0.3|Any|False|True]·[服饰] 印有猫猫图案的斜挎包，空间不太大，能装一些零碎的东西。
+C	Kiiro Race.txt	239	绮罗猫爪暖手宝	0.3	服饰	删除	[绮罗猫爪暖手宝|0.3|Any|False|True]·[服饰] 小小的布袋，绣着猫爪图案。装入的热水能够长时间保温，揣在怀里暖暖的。
+C	Kiiro Race.txt	241	绮罗内衣	0.3	服饰	删除	[绮罗内衣|0.3|Any|False|True]·[服饰] 一套内衣，可以染成任何喜欢的颜色。
+C	Kiiro Race.txt	242	绮罗气密服	0.3	服饰	删除	[绮罗气密服|0.3|Any|False|True]·[服饰] 气密性良好的套装，也具备保温的功能。稍微有些笨重。
+C	Kiiro Race.txt	243	绮罗轻型胸甲	0.3	服饰	删除	[绮罗轻型胸甲|0.3|Any|False|True]·[服饰] 一块轻型胸甲，能够为躯干提供简单的保护。
+C	Kiiro Race.txt	244	绮罗绒绒凉袖	0.3	服饰	删除	[绮罗绒绒凉袖|0.3|Any|False|True]·[服饰] 套在手臂上的凉袖，能有效帮助身体散热。
+C	Kiiro Race.txt	246	绮罗休闲发带	0.3	服饰	删除	[绮罗休闲发带|0.3|Any|False|True]·[服饰] 绑在额前的简单发带。可以被染成任何喜欢的颜色。
+C	Kiiro Race.txt	247	绮罗学士帽	0.3	服饰	删除	[绮罗学士帽|0.3|Any|False|True]·[服饰] 一顶黑色的学士礼帽。毕业快乐。 ——2023.6.21
+C	Kiiro Race.txt	252	绮罗游击队服	0.3	服饰	删除	[绮罗游击队服|0.3|Any|False|True]·[服饰] 绮罗游击队的制服，有一定的防护能力。
+C	Kiiro Race.txt	253	绮罗运动背心	0.3	服饰	删除	[绮罗运动背心|0.3|Any|False|True]·[服饰] 印有猫爪图案的运动背心，适合运动时穿。
+A	Kiiro Race.txt	254	绮罗针织毛衣	0.3	服饰	删除	[绮罗针织毛衣|0.3|Any|False|True]·[服饰] 宽松的毛衣和一件打底衫，让人联想到慵懒的下午和阳光。
+B	Kiiro Race.txt	256	绮罗纸艺吊坠（爱心）	0.3	服饰	同模板合并 → [绮罗纸艺吊坠（爱心），绮罗纸艺吊坠（十字架），绮罗纸艺吊坠（五角星）	[绮罗纸艺吊坠（爱心）|0.3|Any|False|True]·[服饰] 用纸张折叠出的精致爱心形状吊坠，做了防水保护。戴上后似乎会让人变得更加安心。
+B	Kiiro Race.txt	257	绮罗纸艺吊坠（十字架）	0.3	服饰	同模板合并 → [绮罗纸艺吊坠（爱心），绮罗纸艺吊坠（十字架），绮罗纸艺吊坠（五角星）	[绮罗纸艺吊坠（十字架）|0.3|Any|False|True]·[服饰] 用纸张折叠出的精致十字架形状吊坠，做了防水保护。总感觉戴上后变得更有说服力呢。
+B	Kiiro Race.txt	258	绮罗纸艺吊坠（五角星）	0.3	服饰	同模板合并 → [绮罗纸艺吊坠（爱心），绮罗纸艺吊坠（十字架），绮罗纸艺吊坠（五角星）	[绮罗纸艺吊坠（五角星）|0.3|Any|False|True]·[服饰] 用纸张折叠出的精致五角星形状吊坠，做了防水保护。戴上后莫名地让人健谈了起来。
+C	Kiiro Race.txt	262	绮罗额前蝴蝶结发饰	0.2	服饰	删除	[绮罗额前蝴蝶结发饰|0.2|Any|False|True]·[服饰] 一个小巧的蝴蝶结发带。
+C	Kiiro Race.txt	263	绮罗儿童通学帽	0.2	服饰	删除	[绮罗儿童通学帽|0.2|Any|False|True]·[服饰] 一顶染成黄色的学生帽子。
+C	Kiiro Race.txt	264	绮罗工作衬衫	0.2	服饰	删除	[绮罗工作衬衫|0.2|Any|False|True]·[服饰] 扎好底边的衬衫，显得非常干练。
+C	Kiiro Race.txt	265	绮罗工作围裙	0.2	服饰	删除	[绮罗工作围裙|0.2|Any|False|True]·[服饰] 用坚韧布料缝制的围裙，耐脏污。
+C	Kiiro Race.txt	266	绮罗猫猫旅行背包	0.2	服饰	删除	[绮罗猫猫旅行背包|0.2|Any|False|True]·[服饰] 容量很大的背包:背上背包去旅行~
+C	Kiiro Race.txt	268	绮罗休闲外套	0.2	服饰	删除	[绮罗休闲外套|0.2|Any|False|True]·[服饰] 风格前卫的休闲外套，非常随意。
+C	Kiiro Race.txt	269	绮罗针织洋帽	0.2	服饰	删除	[绮罗针织洋帽|0.2|Any|False|True]·[服饰] 一顶可爱的洋帽，由匠人细细织成。
+C	Kiiro Race.txt	270	绮罗学士服	0.3	服饰	删除	[绮罗学士服|0.3|Any|False|True]·[服饰] 宽大精致的长袍，相传是在学位授予仪式上穿戴的、具有学位象征的正式礼服。 ——2023.6.21
+C	Kiiro Race.txt	277	粗制外套	0.3	服饰	删除	[粗制外套|0.3|Any|False|True]·[服饰] 破烂老旧的粗制披袍，勉强提供了保暖的作用；本质上就是一块大一点的布片，上面打着一些七拼八凑的补丁。
+C	Kiiro Race.txt	283	绮罗麻痹毒瓶	0.3	材料	删除	[绮罗麻痹毒瓶|0.3|Any|False|True]·[材料] 一枚盛装了麻痹毒药的瓶子，可以用于箭矢的浸毒。
+C	Kiiro Race.txt	284	绮罗致命毒瓶	0.3	材料	删除	[绮罗致命毒瓶|0.3|Any|False|True]·[材料] 一枚盛装了致命毒药的瓶子，可以用于箭矢的浸毒。
+C	Kiiro Race.txt	295	制作绮罗婴儿猫条	0.3	配方lore	删除	[制作绮罗婴儿猫条|0.3|Any|False|True]·[配方lore] 为绮罗族婴儿制作营养均衡的猫条食品。虽然大量制作很容易，但只适合绮罗婴儿食用。
+F	Kiiro Race.txt	296	绮罗新家园	0.6	开场叙事	删除	[绮罗新家园|0.6|All|False|True]·[开场叙事] 战乱迫使绮罗们又一次背井离乡。在迁徙途中，四个绮罗意外与同伴走散，失去联络方式的她们想要回去已再无可能。事已至此，四个绮罗只能独自踏上寻找新家园的旅途。新的故事由此开始。
+C	Kiiro Story Events Expanded.txt	2	埋藏的猎物	0.4	地点	删除	[埋藏的猎物|0.4|Any|False|True]·[地点] 绮罗族埋藏猎物的地点。
+E	Kiiro Story Events Expanded.txt	3	绮罗特战队	0.4	地点	删除	[绮罗特战队|0.4|Any|False|True]·[地点] 一支绮罗特战小组在这片区域待命。
+C	Kiiro Story Events Expanded.txt	4	绮罗族发现的敲击兽群	0.4	地点	删除	[绮罗族发现的敲击兽群|0.4|Any|False|True]·[地点] 一群敲击兽正在经过这个区域。
+C	Kiiro Story Events Expanded.txt	5	正在建设的村落	0.4	地点	删除	[正在建设的村落|0.4|Any|False|True]·[地点] 一处正在建设的绮罗族村落。
+C	Kiiro Story Events Expanded.txt	8	愉快的篝火晚会	0.2	地点	删除	[愉快的篝火晚会|0.2|Any|False|True]·[地点] 绮罗族篝火晚会的地点。
+D	Kiiro Story Events Expanded.txt	9	机械集群	0.4	地点	删除	[机械集群|0.4|All|False|True]·[地点] 一个战斗机械集群。
+D	Kiiro Story Events Expanded.txt	10	前哨站	0.4	地点	删除	[前哨站|0.4|All|False|True]·[地点] 一处有人看守的小据点。
+E	Kiiro Story Events Expanded.txt	11	货物容量	0.5	属性	删除	[货物容量|0.5|Any|False|True]·[属性] 能够为商铺房间提供的货物容量数额。
+C	Kiiro Story Events Expanded.txt	13	晚会余韵	0.2	状态	删除	[晚会余韵|0.2|Any|False|True]·[状态] 总感觉工作都更有干劲了。
+C	Kiiro Story Events Expanded.txt	17	糟糕的购物体验	0.3	心情	删除	[糟糕的购物体验|0.3|Any|False|True]·[心情] 我等待了许久，没有人来给我结账。店主不知道跑去哪了。
+C	Kiiro Story Events Expanded.txt	18	崭新开端	0.3	心情	删除	[崭新开端|0.3|Any|False|True]·[心情] 我离开家乡来到这里经商。未来充满了变数，但我期待着它。
+C	Kiiro Story Events Expanded.txt	19	助人为乐	0.3	心情	删除	[助人为乐|0.3|Any|False|True]·[心情] 我正在帮助我们的朋友做力所能及的事情。
+C	Kiiro Story Events Expanded.txt	21	过于狭窄的商铺	0.2	心情	删除	[过于狭窄的商铺|0.2|Any|False|True]·[心情] 我的商铺它实在太小了……太小了！
+C	Kiiro Story Events Expanded.txt	23	无法团聚	0.2	心情	删除	[无法团聚|0.2|Any|False|True]·[心情] 我无法和亲爱的人在一起。
+C	Kiiro Story Events Expanded.txt	24	糟糕的商店	0.2	心情	删除	[糟糕的商店|0.2|Any|False|True]·[心情] 我不得不在一个糟糕的商店里交易。
+C	Kiiro Story Events Expanded.txt	25	莓果藤架	0.5	建筑与设施	删除	[莓果藤架|0.5|Any|False|True]·[建筑与设施] 用于多年生莓果藤生长的架子。生长完成之后可以不断结出丰硕的莓果。
+C	Kiiro Story Events Expanded.txt	26	农肥土	0.5	建筑与设施	删除	[农肥土|0.5|Any|False|True]·[建筑与设施] 因为加入肥料而变得更加肥沃的土壤。
+C	Kiiro Story Events Expanded.txt	27	绮罗壁挂货架	0.5	建筑与设施	删除	[绮罗壁挂货架|0.5|Any|False|True]·[建筑与设施] 一个为商铺准备的壁挂货架，需要安置在墙壁上。
+B	Kiiro Story Events Expanded.txt	28	商铺立牌A	0.5	建筑与设施	同模板合并 → [商铺立牌A，商铺立牌B	[商铺立牌A|0.5|Any|False|True]·[建筑与设施] 一个商铺立牌，写着主要经营的商品种类。 可以放置在桌面。
+B	Kiiro Story Events Expanded.txt	29	商铺立牌B	0.5	建筑与设施	同模板合并 → [商铺立牌A，商铺立牌B	[商铺立牌B|0.5|Any|False|True]·[建筑与设施] 一个商铺立牌，写着主要经营的商品种类。 可以放置在桌面。
+C	Kiiro Story Events Expanded.txt	30	商铺招牌	0.5	建筑与设施	删除	[商铺招牌|0.5|Any|False|True]·[建筑与设施] 一个简易的商铺招牌，上面画着商铺的图案标志。 可以切换图案形式。
+C	Kiiro Story Events Expanded.txt	32	渔网	0.5	建筑与设施	删除	[渔网|0.5|Any|False|False]·[建筑与设施] 用来捕鱼的简单设施，使用时需要放置在靠近岸边的水中。 捕获的速度和产量与所处水体中的鱼群数量有关。
+C	Kiiro Story Events Expanded.txt	34	多功能工具套组	0.3	工具	删除	[多功能工具套组|0.3|Any|False|True]·[工具] 集成了多种功能的工具套组，可以提高携带者各方面的工作效率。
+C	Kiiro Story Events Expanded.txt	36	螺丝刀套组	0.3	工具	删除	[螺丝刀套组|0.3|Any|False|True]·[工具] 一套囊括各种型号和直径的螺丝刀套装。可以提高携带者机械方面的工作效率。
+C	Kiiro Story Events Expanded.txt	37	砖瓦工具套组	0.3	工具	删除	[砖瓦工具套组|0.3|Any|False|True]·[工具] 一套包括抹泥刀和砌砖刀在内的趁手建筑工具。可以提高携带者建筑方面的工作效率。
+C	Kiiro Story Events Expanded.txt	38	磨刀砥石	0.2	工具	删除	[磨刀砥石|0.2|Any|False|True]·[工具] 可以随身携带的磨刀石。 使用后可以在一段时间内提升携带者的近战伤害，每次使用会消耗钢铁。
+B	Kiiro Story Events Expanded.txt	39	旧铜怀表	0.3	工具	同模板合并 → [旧铜怀表，精致怀表	[旧铜怀表|0.3|Any|False|True]·[工具] 一枚小巧的计时工具，可以随身携带。携带者通常会因为对时间的把握程度提高而无形中提高工作效率。
+C	Kiiro Story Events Expanded.txt	40	缝针套组	0.3	工具	删除	[缝针套组|0.3|Any|False|True]·[工具] 全套的便携缝补工具，携带时可以消耗布修补穿着的服装。 选取携带者穿着服装中百分比耐久度最低的为其回复一定耐久度。超过75%最大耐久的服装无法修补；每次使用会消耗布。
+B	Kiiro Story Events Expanded.txt	41	精致怀表	0.3	工具	同模板合并 → [旧铜怀表，精致怀表	[精致怀表|0.3|Any|False|True]·[工具] 一枚精致小巧的计时工具，可以随身携带。携带者通常会因为对时间的把握程度提高而无形中提高工作效率。
+C	Kiiro Story Events Expanded.txt	42	登山杖	0.3	工具	删除	[登山杖|0.3|Any|False|True]·[工具] 可以随身携带的登山杖。借助它能够轻松越过崎岖的地形，可以略微提升携带者的远行队旅行速度。
+C	Kiiro Story Events Expanded.txt	46	翡玉吊坠	0.3	服饰	删除	[翡玉吊坠|0.3|Any|False|True]·[服饰] 一块将翡翠精细打磨后，穿在丝线上制作而成的吊坠。
+C	Kiiro Story Events Expanded.txt	47	翡玉手镯	0.3	服饰	删除	[翡玉手镯|0.3|Any|False|True]·[服饰] 一块将翡翠精细打磨后制作而成的手镯。
+C	Kiiro Story Events Expanded.txt	49	烤鱼串	0.3	食物	删除	[烤鱼串|0.3|Any|False|True]·[食物] 将鱼类串在枝条上烤制而成的烧烤食物，外酥里嫩。
+C	Kiiro Story Events Expanded.txt	50	白吐司	0.3	食物	删除	[白吐司|0.3|Any|False|True]·[食物] 口感柔软的切片面包，常被用作搭配其他食物。
+C	Kiiro Story Events Expanded.txt	51	可颂面包	0.3	食物	删除	[可颂面包|0.3|Any|False|True]·[食物] 金黄蓬松的松软面包，外层酥脆内里柔软。
+C	Kiiro Story Events Expanded.txt	52	莓果面包	0.3	食物	删除	[莓果面包|0.3|Any|False|True]·[食物] 包裹香甜果酱的松软面包，表面也点缀了新鲜莓果。
+C	Kiiro Story Events Expanded.txt	53	瓶装鱼子酱	0.3	食物	删除	[瓶装鱼子酱|0.3|Any|False|True]·[食物] 提取出鱼卵然后腌制而成的食品，营养丰富，也很好吃。
+C	Kiiro Story Events Expanded.txt	54	巧克力流心面包	0.3	食物	删除	[巧克力流心面包|0.3|Any|False|True]·[食物] 松软的面包中藏着浓郁的巧克力内馅，很好吃，热量也很高。
+C	Kiiro Story Events Expanded.txt	55	三明治	0.3	食物	删除	[三明治|0.3|Any|False|True]·[食物] 以面包片夹入蔬菜、鸡蛋与肉片，辅以各类酱料制成的食物。营养均衡，口感丰富。
+C	Kiiro Story Events Expanded.txt	56	玉米糕	0.3	食物	删除	[玉米糕|0.3|Any|False|True]·[食物] 用细腻的玉米面制成的糕点，易于消化，婴儿也可以吃。
+C	Kiiro Story Events Expanded.txt	57	小鱼干	0.3	食物	删除	[小鱼干|0.3|Any|False|True]·[食物] 新鲜鱼类切片、腌制然后晾晒制成的鱼干，虽然很有营养但并不适合作为主食食用。拥有很长的保质期。
+C	Kiiro Story Events Expanded.txt	61	袋装农肥土	0.3	材料	删除	[袋装农肥土|0.3|Any|False|True]·[材料] 一袋肥沃的土壤，可以用来种植农作物。
+E	Kiiro Story Events Expanded.txt	62	绮罗勇者行记	0.6	开场叙事	删除	[绮罗勇者行记|0.6|Any|False|True]·[开场叙事] 她独自踏上拯救之路已有数载。名为勇者的身份对她来说是责任还是愿望，现在也已无法分清。心中的憧憬已在连年的游历与见闻中摇摇欲坠，纤细的肩膀承担不起族群命运之重，一个人的力量终归是过于渺小… 她轻叹着，摇摇头打消杂念。辨认着地图上的标识，下一处落脚的村庄就在前方。 注意：你将在开局面对仓促的战斗，这是个高难度的剧本。 ── 映入眼帘的是房屋，还有火光。零零散散的枪声从屋舍间传来，她立刻意识到正在发生什么。
+C	Kiiro Story Events Expanded.txt	64	超大的商铺	0.3	心情	删除	[超大的商铺|0.3|Any|False|True]·[心情] 我在这里经营的商铺超级大！我是大老板！
+C	Kiiro Story Events Expanded.txt	65	宽敞的商铺	0.3	心情	删除	[宽敞的商铺|0.3|Any|False|True]·[心情] 我的商铺有这么大！我得好好规划一下货架的位置。
+C	Kiiro Story Events Expanded.txt	66	令人难以置信的商店	0.3	心情	删除	[令人难以置信的商店|0.3|Any|False|True]·[心情] 我在一个令人难以置信的商店交易，没有地方比这里更好了！
+C	Kiiro Story Events Expanded.txt	67	令人小有印象的商店	0.3	心情	删除	[令人小有印象的商店|0.3|Any|False|True]·[心情] 我在一个小有印象的商店里交易，感觉还不赖。
+C	Kiiro Story Events Expanded.txt	68	令人印象非常深刻的商店	0.3	心情	删除	[令人印象非常深刻的商店|0.3|Any|False|True]·[心情] 我在一个印象非常深刻的商店里交易，我爱它。
+C	Kiiro Story Events Expanded.txt	69	令人印象极度深刻的商店	0.3	心情	删除	[令人印象极度深刻的商店|0.3|Any|False|True]·[心情] 我在一个印象极度深刻的商店里交易，我爱它。
+C	Kiiro Story Events Expanded.txt	70	令人印象深刻的商店	0.3	心情	删除	[令人印象深刻的商店|0.3|Any|False|True]·[心情] 我在一个印象深刻的商店里交易，真不错。
+C	Kiiro Story Events Expanded.txt	71	奇迹非凡的商店	0.3	心情	删除	[奇迹非凡的商店|0.3|Any|False|True]·[心情] 这个商店仿佛人间圣境，让人流连忘返！
+C	Kiiro Story Events Expanded.txt	72	拥挤的商铺	0.3	心情	删除	[拥挤的商铺|0.3|Any|False|True]·[心情] 我的商铺稍微有些拥挤……不过这样也很好。
+C	Kiiro Story Events Expanded.txt	73	忧心忡忡	0.3	心情	删除	[忧心忡忡|0.3|Any|False|True]·[心情] 我没有地方存放我的货物……我不知道贸易应该怎样开展下去。
+C	Kiiro Story Events Expanded.txt	74	经营着商铺	0.2	心情	删除	[经营着商铺|0.2|Any|False|True]·[心情] 我在这里有一间自己的商铺！
+C	Kiiro Story Events Expanded.txt	75	体面的商店	0.2	心情	删除	[体面的商店|0.2|Any|False|True]·[心情] 我在一个体面的商店里交易。
