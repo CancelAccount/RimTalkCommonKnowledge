@@ -93,8 +93,10 @@
   <RTCK.Set.IncludeSettlementsTip>領袖姓名、定居點數量與最近距離。關閉後該段缺席。</RTCK.Set.IncludeSettlementsTip>
   <RTCK.Set.KnowledgeImportancePlayer>我方派系條目重要度</RTCK.Set.KnowledgeImportancePlayer>
   <RTCK.Set.KnowledgeImportancePlayerTip>0~1，預設 0.95。</RTCK.Set.KnowledgeImportancePlayerTip>
-  <RTCK.Set.KnowledgeImportanceOther>其它派系 / 異種人條目重要度</RTCK.Set.KnowledgeImportanceOther>
+  <RTCK.Set.KnowledgeImportanceOther>其它派系條目重要度</RTCK.Set.KnowledgeImportanceOther>
   <RTCK.Set.KnowledgeImportanceOtherTip>0~1，預設 0.80。</RTCK.Set.KnowledgeImportanceOtherTip>
+  <RTCK.Set.KnowledgeImportanceXenotype>異種人條目重要度</RTCK.Set.KnowledgeImportanceXenotype>
+  <RTCK.Set.KnowledgeImportanceXenotypeTip>0~1，預設 0.90。</RTCK.Set.KnowledgeImportanceXenotypeTip>
   <RTCK.Set.CategoryAlwaysLore>條目分類固定為「世界觀」</RTCK.Set.CategoryAlwaysLore>
   <RTCK.Set.CategoryAlwaysLoreTip>關閉則改由上游按標籤自動猜分類，實測會落到「其它」，僅影響常識庫 UI 分組。</RTCK.Set.CategoryAlwaysLoreTip>
   <RTCK.Set.IncludeXenotypes>寫入獨立的異種人常識條目</RTCK.Set.IncludeXenotypes>

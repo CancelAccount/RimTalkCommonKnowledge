@@ -1,14 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    1.7（Waylith 引擎）工程：源码与 1.6 工程完全共享，仅引用程序集与目标框架不同。
+    1.7（Waylith 引擎）工程：1.6 已停止维护，活跃源码自 D82 起迁至本目录下的 RimTalkCommonKnowledge\。
     工程位置与 1.6 工程平行（Build-Release.ps1 按 <版本>\Source\<AssemblyName>.csproj 定位）。
     - TFM：1.7 运行时为定制 CoreCLR（net10.0），1.7 的 0Harmony / Assembly-CSharp 均为 net10 程序集，
       net48 引用会报 CS1705（System.Runtime 10.0 高于 4.1.2.0），故本工程必须 net10.0。
-    - 源码：Compile 通配指向 1.6 工程目录（单一源码事实源，零复制零同步）；
-      关闭默认源码 glob，避免本目录将来混入 .cs 后被重复编译。
+    - 源码：Compile 通配指向本地 RimTalkCommonKnowledge\ 子目录（D82）；1.6/Source 保持冻结不再修改。
     - 引擎 API：Assembly-CSharp.dll 已移至游戏根目录；Unity 各 Module 由 UnityStubs.dll 单垫片替代。
-    - 业务代码零改动：2026-10-14 全量源码探针编译 0 错误 0 警告。
   -->
 
   <PropertyGroup>
@@ -20,7 +18,7 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <!-- 关闭 git 提交号嵌入，保证 dll 字节只由源码决定，同工具链跨 commit 可复现（见 rimworld-mod-release 技能） -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <!-- 本目录不放置 .cs（源码共享自 1.6 工程），关闭默认 glob 后由下方显式通配引入 -->
+    <!-- 关闭默认 glob，源码由下方显式通配从本地 RimTalkCommonKnowledge\ 引入（D82） -->
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
@@ -42,12 +40,12 @@
     <RimTalkMemoryDir>$(Workshop294100)3608181242\1.7\Assemblies\</RimTalkMemoryDir>
     <!-- HarmonyMod 的 1.7 程序集目录（net10）；运行时由 brrainz.harmony 提供，About.xml 已 loadAfter -->
     <HarmonyDir>$(Workshop294100)2009463077\1.7\Assemblies\</HarmonyDir>
-    <!-- 共享源码：1.6 工程目录是全版本唯一源码事实源 -->
-    <SharedSourceDir>..\..\1.6\Source\RimTalkCommonKnowledge\</SharedSourceDir>
+    <!-- 活跃源码目录（D82 起从 1.6 迁至 1.7 本地；1.6/Source 冻结只读） -->
+    <SourceDir>RimTalkCommonKnowledge\</SourceDir>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="$(SharedSourceDir)**\*.cs" />
+    <Compile Include="$(SourceDir)**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>

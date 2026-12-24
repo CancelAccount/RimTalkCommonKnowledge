@@ -93,8 +93,10 @@
   <RTCK.Set.IncludeSettlementsTip>Leader name, settlement count and nearest distance. When off, this section is omitted.</RTCK.Set.IncludeSettlementsTip>
   <RTCK.Set.KnowledgeImportancePlayer>Player faction entry importance</RTCK.Set.KnowledgeImportancePlayer>
   <RTCK.Set.KnowledgeImportancePlayerTip>0-1, default 0.95.</RTCK.Set.KnowledgeImportancePlayerTip>
-  <RTCK.Set.KnowledgeImportanceOther>Other faction / xenotype entry importance</RTCK.Set.KnowledgeImportanceOther>
+  <RTCK.Set.KnowledgeImportanceOther>Other faction entry importance</RTCK.Set.KnowledgeImportanceOther>
   <RTCK.Set.KnowledgeImportanceOtherTip>0-1, default 0.80.</RTCK.Set.KnowledgeImportanceOtherTip>
+  <RTCK.Set.KnowledgeImportanceXenotype>Xenotype entry importance</RTCK.Set.KnowledgeImportanceXenotype>
+  <RTCK.Set.KnowledgeImportanceXenotypeTip>0-1, default 0.90.</RTCK.Set.KnowledgeImportanceXenotypeTip>
   <RTCK.Set.CategoryAlwaysLore>Always categorize entries as "Lore"</RTCK.Set.CategoryAlwaysLore>
   <RTCK.Set.CategoryAlwaysLoreTip>When off, the upstream mod guesses the category from tags (which in practice lands on "Misc"); this only affects knowledge library UI grouping.</RTCK.Set.CategoryAlwaysLoreTip>
   <RTCK.Set.IncludeXenotypes>Write standalone xenotype knowledge entries</RTCK.Set.IncludeXenotypes>
