@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    1.7（Waylith 引擎）工程：main 仅保留 1.7（1.6 已冻结在 frozen-1.6 分支），活跃源码在本地 RimTalkCommonKnowledge\。
+    1.7（Waylith 引擎）工程：1.6 继续支持但仅用冻结发行 dll（源码冻结在 frozen-1.6 分支），活跃源码只维护本 1.7 工程。
     （Build-Release.ps1 按 <版本>\Source\<AssemblyName>.csproj 定位。）
     - TFM：1.7 运行时为定制 CoreCLR（net10.0），1.7 的 0Harmony / Assembly-CSharp 均为 net10 程序集，
       net48 引用会报 CS1705（System.Runtime 10.0 高于 4.1.2.0），故本工程必须 net10.0。

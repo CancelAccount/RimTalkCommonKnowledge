@@ -39,13 +39,13 @@ $ErrorActionPreference = 'Stop'
 # ==== 可配置项（按目标 mod 修改）====
 $PackageName    = 'RimTalkCommonKnowledge'              # 发布包顶层文件夹名（zip 解压后的目录名，通常等于 mod 文件夹名）
 $AssemblyName   = 'RimTalkCommonKnowledge'              # 编译产物 dll 名（取自 csproj 项目名，不含 .dll）
-# 受支持的游戏版本目录：每个版本各有一个 <版本>\Source\<AssemblyName>.csproj，
-# 脚本对其分别编译并把 dll 放入包内 <版本>\Assemblies（LoadFolders.xml 按运行版本择一加载）。
-# 1.7=Waylith/CoreCLR(net10.0)；1.6 已停止维护并移出 main（冻结在 frozen-1.6 分支）
-$GameVersionDirs = @('1.7')
-# 读不了 1.7 Assets.zip 的旧版本目录（1.6 及更早）；main 仅 1.7，故置为空。
+# 受支持的游戏版本目录：脚本把对应 dll 放入包内 <版本>\Assemblies（LoadFolders.xml 按运行版本择一加载）。
+# 1.7=Waylith/CoreCLR(net10.0)，从源码编译；1.6 继续支持但不再编译，使用留存的冻结发行 dll
+# （1.6/Source 已移出 main，完整源码冻结在 frozen-1.6 分支）。
+$GameVersionDirs = @('1.6', '1.7')
+# 读不了 1.7 Assets.zip 的旧版本目录（1.6 及更早）。
 # Don't upload source textures；只含旧版本时提示两项都不勾；只支持 1.7 及以后时置为 @()。
-$LegacyVersionDirs = @()
+$LegacyVersionDirs = @('1.6')
 # 本次从源码重新编译的版本（要求本机装有对应版本的游戏引用程序集）。
 # 未列入的版本视为「冻结成熟版」：不编译，直接使用仓库内已入库的
 # <版本>\Assemblies 与 <版本>\AssembliesDebug 现存 dll（下方会打印时间戳供发布前肉眼核对）。
@@ -316,8 +316,14 @@ foreach ($v in $GameVersionDirs) {
 foreach ($v in $GameVersionDirs) {
     if ($v -in $BuildVersionDirs) { continue }
     Write-Step "版本 $v 为冻结成熟版，使用仓库库存 dll（未重新编译）"
-    foreach ($dll in @($releaseDlls[$v], $debugDlls[$v])) {
-        if (-not (Test-Path $dll)) { throw "冻结版本 $v 缺少库存 dll：$dll" }
+    $releaseDll = $releaseDlls[$v]
+    if (-not (Test-Path $releaseDll)) { throw "冻结版本 $v 缺少库存 dll：$releaseDll" }
+    # main 仅保留 1.6 的冻结发行 dll（D85 / D86），Debug 库存 dll 若不存在则回退用 Release dll
+    if (-not (Test-Path $debugDlls[$v])) {
+        Write-Warning "冻结版本 $v 缺少 Debug 库存 dll，Debug 包回退使用 Release dll：$($debugDlls[$v])"
+        $debugDlls[$v] = $releaseDll
+    }
+    foreach ($dll in @($releaseDll, $debugDlls[$v])) {
         $item = Get-Item $dll
         Write-Host "    $($item.FullName.Replace($RepoRoot + '\',''))  编译时间 $($item.LastWriteTime.ToString('yyyy-MM-dd HH:mm'))  $($item.Length) 字节"
     }
