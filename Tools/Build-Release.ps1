@@ -41,16 +41,14 @@ $PackageName    = 'RimTalkCommonKnowledge'              # 发布包顶层文件�
 $AssemblyName   = 'RimTalkCommonKnowledge'              # 编译产物 dll 名（取自 csproj 项目名，不含 .dll）
 # 受支持的游戏版本目录：每个版本各有一个 <版本>\Source\<AssemblyName>.csproj，
 # 脚本对其分别编译并把 dll 放入包内 <版本>\Assemblies（LoadFolders.xml 按运行版本择一加载）。
-# 1.6=Unity/Mono(net48)；1.7=Waylith/CoreCLR(net10.0)
-$GameVersionDirs = @('1.6', '1.7')
-# 读不了 1.7 Assets.zip 的旧版本目录（1.6 及更早）。与 $GameVersionDirs 混合时提示禁勾
+# 1.7=Waylith/CoreCLR(net10.0)；1.6 已停止维护并移出 main（冻结在 frozen-1.6 分支）
+$GameVersionDirs = @('1.7')
+# 读不了 1.7 Assets.zip 的旧版本目录（1.6 及更早）；main 仅 1.7，故置为空。
 # Don't upload source textures；只含旧版本时提示两项都不勾；只支持 1.7 及以后时置为 @()。
-$LegacyVersionDirs = @('1.6')
+$LegacyVersionDirs = @()
 # 本次从源码重新编译的版本（要求本机装有对应版本的游戏引用程序集）。
 # 未列入的版本视为「冻结成熟版」：不编译，直接使用仓库内已入库的
 # <版本>\Assemblies 与 <版本>\AssembliesDebug 现存 dll（下方会打印时间戳供发布前肉眼核对）。
-# 1.6 继续支持、继续进包，但自 1.7 转正式版后不再从源码重建；将来恢复 1.6 编译环境后
-# 把 '1.6' 加进本数组即可恢复双版本编译。
 $BuildVersionDirs = @('1.7')
 $RequiredDirs   = @('About', 'KnowledgeBase', 'Languages')  # 发布包必需目录（缺失即报错）
 $IncludeDirs    = @('About', 'KnowledgeBase', 'Languages')  # 进入发布包的目录白名单；KnowledgeBase=常识库数据（按 modid 注入的资产，必须随包）；Languages=三语 Keyed 翻译（D69，缺了游戏内只显示键名）
@@ -106,7 +104,7 @@ function Get-ModVersion {
 
 <#
 .SYNOPSIS 以指定配置编译单个游戏版本的工程，失败即终止整个流程。
-.PARAMETER VersionDir 游戏版本目录（如 1.6 / 1.7），工程位于其 Source 子目录。
+.PARAMETER VersionDir 游戏版本目录（如 1.7），工程位于其 Source 子目录。
 .PARAMETER Configuration 编译配置（Release / Debug）。
 #>
 function Invoke-Build {
@@ -130,7 +128,7 @@ function Invoke-Build {
     中间产物会被 MSBuild 与 IDE 的 C# 语言服务（OmniSharp）读写，复制后立刻删除会与
     这些进程争抢文件句柄，偶发「正由另一进程使用」。改由 robocopy 在复制阶段就用 /XD
     排除，从根上不产生待删文件。
-    ExcludeRelDirs 以包根为基准（如 `1.6\Source`），本函数只取落在本次复制目录内的部分
+    ExcludeRelDirs 以包根为基准（如 `1.7\Source`），本函数只取落在本次复制目录内的部分
     （`Source`）作为排除项；若排除项等于本次目录本身，则整个目录不复制。
 #>
 function Copy-DirectoryExcluding {
@@ -168,7 +166,7 @@ function Copy-DirectoryExcluding {
 
 <#
 .SYNOPSIS 按白名单组装单个发布包目录；Debug 包改写包内版本号。
-.PARAMETER DllByVersion 哈希表：游戏版本目录（如 1.6）→ 该版本编译产物 dll 全路径。
+.PARAMETER DllByVersion 哈希表：游戏版本目录（如 1.7）→ 该版本编译产物 dll 全路径。
 #>
 function Copy-PackageLayout {
     param(

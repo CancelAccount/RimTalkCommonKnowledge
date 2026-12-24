@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    1.7（Waylith 引擎）工程：1.6 已停止维护，活跃源码自 D82 起迁至本目录下的 RimTalkCommonKnowledge\。
-    工程位置与 1.6 工程平行（Build-Release.ps1 按 <版本>\Source\<AssemblyName>.csproj 定位）。
+    1.7（Waylith 引擎）工程：main 仅保留 1.7（1.6 已冻结在 frozen-1.6 分支），活跃源码在本地 RimTalkCommonKnowledge\。
+    （Build-Release.ps1 按 <版本>\Source\<AssemblyName>.csproj 定位。）
     - TFM：1.7 运行时为定制 CoreCLR（net10.0），1.7 的 0Harmony / Assembly-CSharp 均为 net10 程序集，
       net48 引用会报 CS1705（System.Runtime 10.0 高于 4.1.2.0），故本工程必须 net10.0。
-    - 源码：Compile 通配指向本地 RimTalkCommonKnowledge\ 子目录（D82）；1.6/Source 保持冻结不再修改。
+    - 源码：Compile 通配指向本地 RimTalkCommonKnowledge\ 子目录（D82 / D84）。
     - 引擎 API：Assembly-CSharp.dll 已移至游戏根目录；Unity 各 Module 由 UnityStubs.dll 单垫片替代。
   -->
 
@@ -40,7 +40,7 @@
     <RimTalkMemoryDir>$(Workshop294100)3608181242\1.7\Assemblies\</RimTalkMemoryDir>
     <!-- HarmonyMod 的 1.7 程序集目录（net10）；运行时由 brrainz.harmony 提供，About.xml 已 loadAfter -->
     <HarmonyDir>$(Workshop294100)2009463077\1.7\Assemblies\</HarmonyDir>
-    <!-- 活跃源码目录（D82 起从 1.6 迁至 1.7 本地；1.6/Source 冻结只读） -->
+    <!-- 活跃源码目录（D82 / D84：main 仅 1.7，源码在本地；1.6 冻结于 frozen-1.6 分支） -->
     <SourceDir>RimTalkCommonKnowledge\</SourceDir>
   </PropertyGroup>
 
