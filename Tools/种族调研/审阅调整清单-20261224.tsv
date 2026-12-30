@@ -1,0 +1,37 @@
+﻿file	change	tag	line
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Expanded - Future Technology.txt		删除	未分类	[未分类|0.4|Any|False|True]·[机制] 尚未归入具体子类的植物。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Expanded - Future Technology.txt		删除	野生植物	[野生植物|0.4|Any|False|True]·[机制] 仅野外生长、不可种植的植物。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	采纳	[采纳|0.6|Any|False|False]·[戒律] 这个社会已经发展出一种强悍的武士精神。武功战力高于一切，只有在战场上才能获得真正的荣耀。 同时,对于不善战斗的弱小者，此社会采取了包容保护的态度。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	军旗	[军旗|0.2|Any|False|False]·[状态] 灵能信号正在鼓舞这个角色。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	加入中	[加入中|0.3|Any|False|True]·[状态] 你不应当看到这个Hediff，真的不应当。更不要取消它，对你没有任何好处的，真的……
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	恐惧	[恐惧|0.2|All|False|False]·[状态] 灵能信号正在攻击这个角色。 当严重度到达100%时，这个角色会失控丢下武器。（机械族无效）
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	可笑	[可笑|0.3|Any|False|False]·[心情] 在超凡智能的干预下，精神崩溃这种事是如此可笑！
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	幻象	[幻象|0.2|Any|False|False]·[心情] “他”就那样站在那里，像记忆里那样与我交谈，那样温柔的微笑着注视着我。 我清楚这只是个虚构的赝品而已，即使这赝品十分有九分的像他。 尽管这么说，我似乎也比这赝品也好不到哪去不是吗？呵……
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	死刑	[死刑|0.5|Any|False|False]·[能力] 使用超凡智能授予的技艺，调用自身的大量灵能，直接杀死一个目标。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	隐身	[隐身|0.5|Any|False|False]·[能力] 开启隐形力场发生器，彻底抹除光学特征。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Faction Milira Imperium.txt		删除	投掷	[投掷|0.4|Any|False|False]·[能力] 使用灵能抓取目标的脖子，将其投掷到另一个目标身上或是地面。 造成的伤害按照被抓取者的体型成倍增长。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		删除	米莉拉传统服饰（款式1），米莉拉传统服饰（款式2），米莉拉传统服饰（款式3）	[米莉拉传统服饰（款式1），米莉拉传统服饰（款式2），米莉拉传统服饰（款式3）|0.4|Any|False|True]·[服饰] 天空精灵们的传统服饰。在很久以前几乎每一位米莉拉都穿着类似的装束，在服装多样化的今天已经不再流行，但仍然因为穿着简便不影响活动而受到一部分人的青睐。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		删除	穿着血羽制作的服装 某人	[穿着血羽制作的服装 某人|0.5|Any|False|True]·[心声] 我穿着好几件血羽制作的服装，真是令人厌恶。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		删除	主的信仰信件	[主的信仰信件|0.5|Any|False|True]·[心声] 于天空降临世间的高贵生灵，我等所信奉的神明。主执掌着不为我等所知的力量，对科学的发展也远超常理认知。我等本如蝼蚁一般渺小，主却愿意为我等降下名为知识的恩惠，这一定是这个残酷而悲惨的世界中唯一的救赎。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		删除	太阳钢板信件	[太阳钢板信件|0.6|Any|False|True]·[心声] 坚硬，耐高温并且延展性良好的金属材料，在各种方面都有着广泛的应用。主能够使用太阳熔炉冶炼这种金属，但这项技术我等至今没有掌握。 不过在对日光燃料的漫长探索中，我等开发出了使用反应釜炼制日盘钢的方法。虽然以这种方式生产日盘钢时参与反应的日光燃料会因为不充分燃烧而发生爆炸，最终炸毁反应釜，但我等终究是实现了日盘钢的冶炼。 日盘钢的物理特性导致常规的生产器械加工变得极为困难。即使是主，对于需要大量日盘钢的物品仍然需要依赖太阳熔炉才能制作。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		删除	日光燃料信件	[日光燃料信件|0.6|Any|False|True]·[心声] 具有极高的能量密度的液体燃料，在主的世界中应用广泛。我等曾尝试将日光燃料代替化合燃料使用，但过高的能量密度使得机器往往无法承受其燃烧时释放的能量，均以失败告终。 而日光燃料本身却能够由日光果实萃取液与化和燃料依照一定比例精炼制得，这一奇异的特性使得我等也能够实现日光燃料的大量生产。除此之外，主还掌握着直接将光能通过某种形式固化成日光燃料的方法。 在对日光燃料性质的长期探索与学习过程中，我等也逐渐摸索出了其在发电，以及炼制日盘钢技术上的应用。关于日光燃料的妥善利用方式仍然是探索中的重要一环。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		删除	天羽教会介绍信件	[天羽教会介绍信件|0.6|Any|False|True]·[心声] 初代教宗为了宣扬主的伟大，让主的光辉照耀更多悲惨之人所创立的组织；教会名为天羽，实为“本轻微如羽毛一般，但因为主的存在而镀上了天空的光辉”之意。 初代的教宗带领着最初的信徒与主建立了友善的联系，一直延续至今。一直以来，主教导着、引领着我等，让我等在这边缘世界里重新找到生命的意义；而主所做的一切却并未要求过任何形式的回报。我等无以为报，将主所给予的恩惠洒向更多人便成为了教会创立的初衷与目的。教会怀着这样愿景传承了百年有余，此后也将继续延续下去。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		新增/改为	米莉拉传统服饰	[米莉拉传统服饰|0.4|Any|False|True]·[服饰] 天空精灵们的传统服饰。在很久以前几乎每一位米莉拉都穿着类似的装束，在服装多样化的今天已经不再流行，但仍然因为穿着简便不影响活动而受到一部分人的青睐。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/Milira Race.txt		新增/改为	穿着血羽制作的服装	[穿着血羽制作的服装|0.5|Any|False|True]·[心声] 我穿着好几件血羽制作的服装，真是令人厌恶。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	营地	[营地|0.4|All|False|False]·[机制] 诗寇蒂的学生曾短暂停留过的营地。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	電子對抗	[電子對抗|0.3|Any|False|True]·[状态] 受空天驅逐艦的電子對抗設施影響，EMP抗性大幅下降。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	自毁	[自毁|0.3|Any|False|False]·[状态] 他们就这么把我活生生困在了机械的牢笼里……
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	自我意识	[自我意识|0.3|Any|False|True]·[状态] 头好痛，我在哪？我的身体为什么是机械的？？
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	致盲	[致盲|0.2|All|False|False]·[状态] 被“灵蛇权杖”短暂致盲。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	自动修复	[自动修复|0.2|Any|False|True]·[状态] 这个机械体正被维修。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	自我维修	[自我维修|0.2|Any|False|True]·[状态] 这个机械体正在紧急自我修复。
+KnowledgeBase/mod层导入包-1008-0543/米莉拉及相关/MiliraWings of Democracy.txt		删除	决斗	[决斗|0.2|All|False|False]·[状态] 汉尼拔向目标发起了决斗，期间自身受到的任何敌对非决斗目标来源伤害将以50%比例反馈给决斗目标。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Apparel Expanded Ported Apparel.txt		删除	绮罗朴素内衣A	[绮罗朴素内衣A|0.3|Any|False|True]·[服饰] 由小人族裁缝为绮罗们订制的朴素内衣，轻薄贴身，适合日常打底。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Apparel Expanded Ported Apparel.txt		删除	绮罗朴素内衣B	[绮罗朴素内衣B|0.3|Any|False|True]·[服饰] 由小人族裁缝为绮罗们订制的朴素内衣，轻薄贴身，适合日常打底。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Apparel Expanded Ported Apparel.txt		新增/改为	绮罗朴素内衣	[绮罗朴素内衣|0.3|Any|False|True]·[服饰] 由小人族裁缝为绮罗们订制的朴素内衣，轻薄贴身，适合日常打底。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Apparel Expanded Ported Apparel.txt		删除	绮罗性感泳装A	[绮罗性感泳装A|0.3|Any|False|True]·[服饰] 由小人族裁缝为绮罗们订制的性感泳装，剪裁更大胆，但仍保留活动余量。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Apparel Expanded Ported Apparel.txt		删除	绮罗性感泳装B	[绮罗性感泳装B|0.3|Any|False|True]·[服饰] 由小人族裁缝为绮罗们订制的性感泳装，剪裁更大胆，但仍保留活动余量。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Apparel Expanded Ported Apparel.txt		新增/改为	绮罗性感泳装	[绮罗性感泳装|0.3|Any|False|True]·[服饰] 由小人族裁缝为绮罗们订制的性感泳装，剪裁更大胆，但仍保留活动余量。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Faction Valor.txt		删除	起床气	[起床气|0.6|Any|False|True]·[状态] 索蕾娜的午睡被敌人打断后进入的暴躁状态，向敌人不停地倾泻自己的不满。此时的她移动比平时更迅捷，并能不断重整技能、护盾与能量。
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Faction Valor.txt		删除	晚上了	[晚上了|0.5|Any|False|True]·[心情] 「天都黑了，睡觉不是很正常吗？不知道露娜现在在哪」
+KnowledgeBase/mod层导入包-1008-0543/绮罗及相关/Kiiro Faction Valor.txt		删除	滑步	[滑步|0.5|Any|False|False]·[能力] 那个邪恶骑士使用的特殊技巧，能以轻盈步伐快速移动。
