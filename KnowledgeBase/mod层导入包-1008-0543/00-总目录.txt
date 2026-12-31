@@ -1,4 +1,4 @@
-# mod层导入包 · 总目录（生成=1008-0543；源叙事SHA=CA6E47BA；条目=24695；社区建议实现=按单mod分文件防「不存在的常识」）
+# mod层导入包 · 总目录（生成=1008-0543；源叙事SHA=CA6E47BA；条目=24167；社区建议实现=按单mod分文件防「不存在的常识」）
 **用法**：①对照《模组源清单-社区版.md》找已订阅模组→取对应 块目录\模组名.txt 导入（多文件合并：copy /b A.txt+B.txt 选集.txt）②每块 _公共.txt=块级通用面（中枢行/派生行/未命中行）=**随块必导**③本体-*文件=按持有DLC取用④孪生行归属注记见本目录尾
 【fufu及相关】: mod文件4个/74行, 公共0行
 【V.O.I.D及相关】: mod文件1个/131行, 公共1行
@@ -25,7 +25,7 @@
 【美狐及相关】: mod文件7个/955行, 公共109行
 【魅狐HAR版及相关】: mod文件1个/194行, 公共2行
 【魅狐及相关】: mod文件1个/483行, 公共36行
-【萌螈及相关】: mod文件8个/793行, 公共21行
+【萌螈及相关】: mod文件8个/745行, 公共0行
 【米莉拉及相关】: mod文件15个/1745行, 公共83行
 【珉巧及相关】: mod文件3个/203行, 公共26行
 【茉约及相关】: mod文件3个/358行, 公共25行
@@ -116,7 +116,6 @@
 [【萌螈及相关】|萌螈道士] 归属多模组: MoeLotl Race / MoeLotl Rigor Mortis → 取首
 [【萌螈及相关】|三花聚顶] 归属多模组: MoeLotl Style Expansion - 化龍 / MoeLotl Alchemy Expanded - 萌螈丹药拓展 → 取首
 [【萌螈及相关】|三花聚顶] 归属多模组: MoeLotl Style Expansion - 化龍 / MoeLotl Alchemy Expanded - 萌螈丹药拓展 → 取首
-[【萌螈及相关】|自愈因子] 归属多模组: MoeLotl Race / MoeLotl Rigor Mortis → 取首
 [【萌螈及相关】|黄粱一梦] 归属多模组: MoeLotl Style Expansion - 化龍 / MoeLotl Alchemy Expanded - 萌螈丹药拓展 → 取首
 [【萌螈及相关】|萌螈 墨镜] 归属多模组: MoeLotl Rigor Mortis / TAWM's MoeLotl → 取首
 [【萌螈及相关】|赤血府] 归属多模组: Dellin's Moelotl Crimson Blood Sect Expanded / MoeLotl Faction Expand → 取首
